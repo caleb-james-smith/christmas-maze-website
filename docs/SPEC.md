@@ -1,7 +1,7 @@
 # Christmas Maze — Game Specification
 
-> Status: **Draft v0.1**. Items and enemies for each level are still to be decided (marked *TBD*).
-> Open questions are listed at the end of this document.
+> Status: **Draft v0.2**. The level roster (characters, items, enemies) is complete.
+> Open questions, if any, are listed at the end of this document.
 
 ## 1. Overview
 
@@ -12,7 +12,8 @@ have been collected.
 
 - **Platform:** desktop and mobile web browsers
 - **Tech stack:** plain HTML, CSS, and JavaScript in separate files — no frameworks, no build step
-- **Run:** open `index.html` in a browser (or serve the folder with any static file server)
+- **Run:** serve the folder with any static file server (e.g. `python3 -m http.server`) and open it in a
+  browser. The JavaScript uses ES modules, which don't load over `file://`.
 
 ## 2. Core Game Loop
 
@@ -21,8 +22,11 @@ have been collected.
 3. **Play:** the player moves through the maze and collects items while avoiding enemies.
 4. **Door unlocks:** when the last item is collected, the door opens and a "Door unlocked!" message appears.
 5. **Reach the tree:** stepping onto the Christmas tree completes the level.
-6. **Level complete screen:** shows stats (time and moves), with Next Level and Replay buttons.
+6. **Level complete screen:** shows stats (time remaining, moves, lives left) and a Next Level button.
 7. After the final level, a **win screen** congratulates the player and offers Play Again.
+8. **Setbacks:** being caught by an enemy costs a life and restarts the level. Running out of time
+   restarts the level without costing a life. With no lives left, the **Game Over** screen appears and
+   the game starts again from level 1.
 
 ## 3. Rules
 
@@ -43,10 +47,35 @@ have been collected.
 
 ### 3.3 Enemies
 - Each level has one enemy type, set in the Level Roster (§4). A level may contain several enemies of that type.
-- Default v1 behavior: enemies **patrol** a fixed path defined in the level data, moving one tile per tick.
-- **Caught:** if an enemy and the player share a tile (or swap tiles), the player is caught.
-- Default consequence when caught: the level restarts, so the player returns to the start, all items
-  reappear, and the door locks again. *(Open question, see §9.)*
+- Default v1 behavior: enemies **patrol** a fixed path defined in the level data, moving one tile per step.
+- **Count and speed are set per level.** The number of enemies comes from the `E` tiles in the map, and
+  `enemySpeed` in the level data sets how many tiles per second they move. Later levels generally have
+  more and faster enemies.
+- **Heart (levels 8 and 12):** Heart is the enemy in both Mr. Potter's level (8) and The Grinch's
+  level (12). Level 12 has **more hearts** than level 8, and they **move faster**.
+- **Caught:** if an enemy and the player share a tile (or swap tiles), the player is caught and loses
+  one life (see §3.5).
+
+### 3.5 Lives
+- The game starts with **5 lives**, set as one constant so it is easy to change.
+- Being caught by an enemy costs **1 life**.
+- Lives **carry over** between levels. They are not refilled when a new level starts.
+- After losing a life with lives left, the level restarts: the player goes back to the start, all items
+  reappear, the door locks again, enemies return to their spawn points, and the timer resets to the
+  level's full limit.
+- **Game over:** when lives reach 0, a Game Over screen appears. Continuing starts again from
+  **level 1** with 5 lives.
+
+### 3.6 Time limit
+- Each level has a **time limit**, and the timer counts down.
+- If time runs out, the level restarts in the same way as after losing a life (§3.5), and the timer goes
+  back to the full limit.
+- Running out of time does **not** cost a life.
+- Level 1 has **60 seconds**, and each level after that gets **30 seconds more** than the one before,
+  as the mazes get larger: `timeLimit = 60 + 30 × (level − 1)`.
+- This gives 60s, 90s, 120s, 150s, 180s, … up to 450s (7.5 minutes) for level 14.
+- Each level's limit is stored in its level data (`timeLimit`, in seconds), so a single level can still
+  be adjusted after playtesting.
 
 ### 3.4 Movement
 - Movement is tile-based, in 4 directions only (no diagonals).
@@ -105,9 +134,11 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
 ```js
 {
   id: 1,
-  character: "Santa Claus",
-  item: "TBD",
-  enemy: "TBD",
+  character: "Mouse",
+  item: "Cheese",
+  enemy: "Cat",
+  timeLimit: 60, // seconds: 60 + 30 × (level − 1)
+  enemySpeed: 2, // tiles per second (placeholder value)
   map: [
     "###########",
     "#S..*#...*#",
@@ -131,10 +162,14 @@ A small check runs when each level loads (and can also be run as a test) and con
 ## 7. Presentation
 
 ### 7.1 HUD
-The HUD shows the level number and character name, items collected out of the total, a timer, and a move counter.
+The HUD shows the level number and character name, items collected out of the total, lives left
+(for example, `❤️ × 5`), a countdown timer, and a move counter. The timer is highlighted, and announced
+through `aria-live`, when 10 seconds remain.
 
 ### 7.2 Screens
-The game has a title screen, level intro, gameplay, pause overlay, level complete screen, and final win screen.
+The game has a title screen, level intro, gameplay, pause overlay, level complete screen, game over
+screen, and final win screen. Short messages such as "Caught! −1 life" or "Time's up!" appear briefly
+before a level restarts. The timer is paused while any overlay or screen is showing.
 
 ### 7.3 Rendering
 - The maze is drawn on an HTML `<canvas>`, scaled to fit the viewport while keeping square tiles.
@@ -157,17 +192,17 @@ The game has a title screen, level intro, gameplay, pause overlay, level complet
 - Sound effects and music
 - Saving progress (localStorage)
 - Procedurally generated mazes
-- Lives, scoring, and leaderboards
+- Scoring and leaderboards
+- Extra lives as pickups
 - Character-specific abilities
 
-## 9. Open Questions
+## 9. Notes
 
-1. **Items and enemies:** the lists will come from the project owner, and then the roster in §4 gets filled in.
-2. **Caught by an enemy:** restart the level (current default), lose a life, or drop items?
-3. **Villain characters:** Mr. Potter and The Grinch are playable characters as listed. Should either
-   one also appear as an enemy?
-4. **Level order:** keep the list order, or reorder by difficulty or story?
-5. **Timer:** is it for display only (current default), or a time limit that ends the level?
-6. **Rights:** several characters are trademarked or copyrighted (for example The Grinch, Cindy-Lou Who,
-   Charlie Brown, Linus, Buddy the Elf, Rudolph, and Frosty). This is fine for a personal project. If the
-   site is made public, use only original artwork, and review whether to keep those characters.
+- **Rights:** this is a personal, non-commercial project. Several characters are trademarked or
+  copyrighted (for example The Grinch, Cindy-Lou Who, Charlie Brown, Linus, Buddy the Elf, Rudolph,
+  and Frosty), and they are kept for now. Artwork is drawn in code for this game, not copied. Revisit
+  this if the site is ever made public.
+
+## 10. Open Questions
+
+None at the moment.

@@ -1,6 +1,6 @@
 # Christmas Maze — Project Plan
 
-> Status: **Draft v0.1**. The game itself is defined in [SPEC.md](SPEC.md).
+> Status: **Draft v0.2**. The game itself is defined in [SPEC.md](SPEC.md).
 
 ## Approach
 
@@ -39,11 +39,11 @@ christmas-maze-website/
 
 ## Phases
 
-### Phase 0 — Documentation (in progress)
+### Phase 0 — Documentation (awaiting final approval)
 - [x] Draft SPEC.md and PLAN.md
 - [x] Add the character list to the level roster
-- [ ] Fill in items and enemies for each level
-- [ ] Resolve the open questions in SPEC §9
+- [x] Fill in items and enemies for each level, and set the level order
+- [x] Resolve the open questions in SPEC
 
 ### Phase 1 — Skeleton and static maze
 - [ ] `index.html`, `style.css`, and `main.js` wired together
@@ -53,7 +53,8 @@ christmas-maze-website/
 ### Phase 2 — Player movement
 - [ ] Keyboard input (arrow keys and WASD)
 - [ ] Tile-based movement with wall collision
-- [ ] Move counter and timer in the HUD
+- [ ] Move counter and countdown timer in the HUD (60s for level 1, +30s for each level after)
+- [ ] Time running out restarts the level and resets the timer (no life lost)
 
 ### Phase 3 — Items
 - [ ] Draw items, and collect one when the player steps on it
@@ -66,12 +67,15 @@ christmas-maze-website/
 - [ ] Title, level complete, and win screens, plus restart
 
 ### Phase 5 — Enemies
-- [ ] Patrol movement along the waypoints in the level data
+- [ ] Patrol movement along the waypoints in the level data, at each level's `enemySpeed`
 - [ ] Detect when the player is caught, including when they swap tiles
-- [ ] Apply the caught consequence (default: restart the level)
+- [ ] Being caught costs 1 life and restarts the level
+- [ ] Lives (starting at 5) carry over between levels and show in the HUD
+- [ ] Game Over screen at 0 lives, which restarts from level 1 with full lives
 
 ### Phase 6 — All levels and polish
 - [ ] Build all 14 levels from the roster, getting harder as they go
+  (for example, level 12 has more and faster hearts than level 8)
 - [ ] Level validation runs for every level
 - [ ] Level intro screen showing the character, item, and enemy
 - [ ] Falling snow (respecting reduced motion), twinkling tree, pause
@@ -89,5 +93,6 @@ christmas-maze-website/
 
 - All 14 levels are playable from start to finish, each with its own character, item, and enemy.
 - No level can be finished without collecting every item.
+- Lives, game over, and per-level time limits work as described in SPEC §3.5 and §3.6.
 - The game can be played with the keyboard and on touch screens.
 - SPEC.md matches what was built.
