@@ -39,16 +39,16 @@ christmas-maze-website/
 
 ## Phases
 
-### Phase 0 — Documentation (awaiting final approval)
+### Phase 0 — Documentation ✅
 - [x] Draft SPEC.md and PLAN.md
 - [x] Add the character list to the level roster
 - [x] Fill in items and enemies for each level, and set the level order
 - [x] Resolve the open questions in SPEC
 
-### Phase 1 — Skeleton and static maze
-- [ ] `index.html`, `style.css`, and `main.js` wired together
-- [ ] Parse one level map and draw walls and floor on the canvas
-- [ ] Scale the canvas to fit the viewport
+### Phase 1 — Skeleton and static maze ✅
+- [x] `index.html`, `style.css`, and `main.js` wired together
+- [x] Parse one level map and draw walls and floor on the canvas
+- [x] Scale the canvas to fit the viewport
 
 ### Phase 2 — Player movement
 - [ ] Keyboard input (arrow keys and WASD)

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christmas Maze — maze tests</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .pass { color: #1f7a3a; }
+    .fail { color: #c8102e; font-weight: 600; }
+    #summary { font-size: 1.25rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Maze tests</h1>
+  <p id="summary">Running…</p>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import { parseMaze, tileAt, isWall, TILE } from "../js/maze.js";
+    import { LEVELS } from "../js/levels.js";
+
+    const results = [];
+    function test(name, fn) {
+      try { fn(); results.push({ name, ok: true }); }
+      catch (err) { results.push({ name, ok: false, error: err.message }); }
+    }
+    function assert(cond, msg) { if (!cond) throw new Error(msg || "assertion failed"); }
+    function assertThrows(fn, msg) {
+      let threw = false;
+      try { fn(); } catch { threw = true; }
+      assert(threw, msg || "expected an error");
+    }
+
+    const small = ["#####", "#S*D#", "#E.T#", "#####"];
+
+    test("parses width and height", () => {
+      const m = parseMaze(small);
+      assert(m.width === 5 && m.height === 4, `got ${m.width}x${m.height}`);
+    });
+
+    test("finds start, tree, door, items, enemy spawns", () => {
+      const m = parseMaze(small);
+      assert(m.start.col === 1 && m.start.row === 1, "start");
+      assert(m.tree.col === 3 && m.tree.row === 2, "tree");
+      assert(m.doors.length === 1 && m.doors[0].col === 3, "door");
+      assert(m.items.length === 1 && m.items[0].col === 2, "item");
+      assert(m.enemySpawns.length === 1 && m.enemySpawns[0].row === 2, "enemy");
+    });
+
+    test("tileAt and isWall", () => {
+      const m = parseMaze(small);
+      assert(tileAt(m, 2, 1) === TILE.ITEM, "item tile");
+      assert(isWall(m, 0, 0), "corner is wall");
+      assert(!isWall(m, 2, 2), "floor is not wall");
+    });
+
+    test("outside the maze counts as wall", () => {
+      const m = parseMaze(small);
+      assert(isWall(m, -1, 0) && isWall(m, 5, 0) && isWall(m, 0, 4), "out of bounds");
+    });
+
+    test("rejects rows of different lengths", () => {
+      assertThrows(() => parseMaze(["###", "##"]));
+    });
+
+    test("rejects unknown symbols", () => {
+      assertThrows(() => parseMaze(["#X#"]));
+    });
+
+    test("rejects two starts or two trees", () => {
+      assertThrows(() => parseMaze(["#SS#"]));
+      assertThrows(() => parseMaze(["#TT#"]));
+    });
+
+    test("rejects an empty map", () => {
+      assertThrows(() => parseMaze([]));
+    });
+
+    LEVELS.forEach((level) => {
+      test(`level ${level.id} (${level.character}) parses`, () => {
+        const m = parseMaze(level.map);
+        assert(m.start && m.tree, "needs a start and a tree");
+        assert(m.items.length > 0, "needs at least one item");
+      });
+    });
+
+    const list = document.getElementById("results");
+    for (const r of results) {
+      const li = document.createElement("li");
+      li.className = r.ok ? "pass" : "fail";
+      li.textContent = r.ok ? `✓ ${r.name}` : `✗ ${r.name}: ${r.error}`;
+      list.append(li);
+    }
+    const failed = results.filter((r) => !r.ok).length;
+    const summary = document.getElementById("summary");
+    summary.textContent = failed
+      ? `${failed} of ${results.length} tests failed`
+      : `All ${results.length} tests passed`;
+    summary.className = failed ? "fail" : "pass";
+  </script>
+</body>
+</html>

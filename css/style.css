@@ -1,0 +1,68 @@
+:root {
+  --night: #0b1d33;
+  --night-deep: #06121f;
+  --snow: #f4f8fc;
+  --red: #c8102e;
+  --green: #1f7a3a;
+  --gold: #f2c14e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at top, var(--night) 0%, var(--night-deep) 100%);
+  color: var(--snow);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 3px solid var(--red);
+  box-shadow: 0 3px 0 var(--green);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.level-label {
+  margin: 0;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* The stage fills the remaining space; the canvas is sized in JS to fit it. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Leaves room for the canvas's 7px decorative frame (box-shadow). */
+  padding: 1.25rem;
+}
+
+#maze {
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--green), 0 0 0 7px var(--red), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
