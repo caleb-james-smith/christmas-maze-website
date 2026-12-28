@@ -50,8 +50,43 @@ body {
   font-weight: 600;
 }
 
+.hud {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.hud div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.hud dd {
+  min-width: 2.5ch;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#time.low {
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: var(--red);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* The stage fills the remaining space; the canvas is sized in JS to fit it. */
 .stage {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -65,4 +100,15 @@ body {
   display: block;
   border-radius: 6px;
   box-shadow: 0 0 0 4px var(--green), 0 0 0 7px var(--red), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.message {
+  position: absolute;
+  margin: 0;
+  padding: 1rem 2rem;
+  border: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--red);
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  font-weight: 700;
 }

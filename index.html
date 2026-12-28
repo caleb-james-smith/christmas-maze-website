@@ -12,10 +12,16 @@
   <header class="top-bar">
     <h1 class="title">Christmas Maze</h1>
     <p id="level-label" class="level-label"></p>
+    <dl class="hud">
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Moves</dt><dd id="moves"></dd></div>
+    </dl>
   </header>
 
   <main id="stage" class="stage">
-    <canvas id="maze" aria-label="Maze"></canvas>
+    <canvas id="maze" role="img" aria-label="Maze. Move with the arrow keys or W, A, S, D."></canvas>
+    <p id="message" class="message" aria-hidden="true" hidden></p>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
   </main>
 </body>
 </html>

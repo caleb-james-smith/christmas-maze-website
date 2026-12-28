@@ -17,8 +17,10 @@
   <ul id="results"></ul>
 
   <script type="module">
-    import { parseMaze, tileAt, isWall, TILE } from "../js/maze.js";
+    import { parseMaze, tileAt, isWall, validateMaze, TILE } from "../js/maze.js";
     import { LEVELS } from "../js/levels.js";
+    import { createGame, movePlayer, updateGame, STATUS, MESSAGE_SECONDS } from "../js/game.js";
+    import { formatTime } from "../js/hud.js";
 
     const results = [];
     function test(name, fn) {
@@ -77,11 +79,53 @@
       assertThrows(() => parseMaze([]));
     });
 
+    test("validation accepts a good maze and catches broken ones", () => {
+      const problems = (rows) => validateMaze(parseMaze(rows)).length;
+      assert(problems(["#######", "#S.*DT#", "#######"]) === 0, "good maze");
+      assert(problems(["#######", "#S*.T.#", "#######"]) === 1, "tree not guarded");
+      assert(problems(["#######", "#S*#DT#", "#######"]) === 1, "tree walled off");
+      assert(problems(["#######", "#SD*T.#", "#######"]) === 1, "item behind the door");
+    });
+
+    const testLevel = { id: 1, character: "Test", timeLimit: 60, map: small };
+
+    test("player starts on S and moves onto open tiles", () => {
+      const g = createGame(testLevel);
+      assert(movePlayer(g, "down"), "move should succeed");
+      assert(g.player.col === 1 && g.player.row === 2, "position");
+      assert(g.moves === 1, "move counted");
+    });
+
+    test("walls block the player and don't count as moves", () => {
+      const g = createGame(testLevel);
+      assert(!movePlayer(g, "up") && !movePlayer(g, "left"), "blocked");
+      assert(g.player.col === 1 && g.player.row === 1, "position unchanged");
+      assert(g.moves === 0, "no moves counted");
+    });
+
+    test("time running out stops play, then restarts the level", () => {
+      const g = createGame(testLevel);
+      movePlayer(g, "down");
+      updateGame(g, 59);
+      assert(g.status === STATUS.PLAYING && g.timeLeft === 1, "still playing at 1s");
+      updateGame(g, 1);
+      assert(g.status === STATUS.TIME_UP, "time is up");
+      assert(!movePlayer(g, "up"), "can't move while the message shows");
+      updateGame(g, MESSAGE_SECONDS);
+      assert(g.status === STATUS.PLAYING, "playing again");
+      assert(g.timeLeft === 60 && g.moves === 0, "timer and moves reset");
+      assert(g.player.col === 1 && g.player.row === 1, "back at the start");
+    });
+
+    test("formats time as m:ss, rounding up", () => {
+      assert(formatTime(60) === "1:00" && formatTime(59.2) === "1:00", "a minute");
+      assert(formatTime(9.5) === "0:10" && formatTime(0) === "0:00", "seconds");
+    });
+
     LEVELS.forEach((level) => {
-      test(`level ${level.id} (${level.character}) parses`, () => {
-        const m = parseMaze(level.map);
-        assert(m.start && m.tree, "needs a start and a tree");
-        assert(m.items.length > 0, "needs at least one item");
+      test(`level ${level.id} (${level.character}) can be finished`, () => {
+        const problems = validateMaze(parseMaze(level.map));
+        assert(problems.length === 0, problems.join(" "));
       });
     });
 

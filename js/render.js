@@ -1,5 +1,5 @@
 // Canvas drawing. See docs/SPEC.md §7.3–7.4.
-// Phase 1 draws walls and floor only; other tiles are drawn as floor for now.
+// Draws walls, floor and the player. Items, door, tree and enemies still look like floor.
 
 import { isWall } from "./maze.js";
 
@@ -43,7 +43,7 @@ export function createRenderer(canvas, container) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(maze) {
+  function draw({ maze, player, level }) {
     const t = tileSize;
     for (let row = 0; row < maze.height; row++) {
       for (let col = 0; col < maze.width; col++) {
@@ -57,9 +57,19 @@ export function createRenderer(canvas, container) {
         }
       }
     }
+    drawIcon(ctx, level.characterIcon, player.col, player.row, t);
   }
 
   return { resize, draw, get tileSize() { return tileSize; } };
+}
+
+// An emoji centred in its tile.
+function drawIcon(ctx, icon, col, row, t) {
+  ctx.font = `${Math.round(t * 0.72)}px system-ui, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(icon, (col + 0.5) * t, (row + 0.54) * t);
 }
 
 // A snowy block: light face, shaded bottom edge, bright top edge.

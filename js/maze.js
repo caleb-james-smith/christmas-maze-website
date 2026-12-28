@@ -92,3 +92,46 @@ export function tileAt(maze, col, row) {
 export function isWall(maze, col, row) {
   return tileAt(maze, col, row) === TILE.WALL;
 }
+
+/**
+ * Checks that a level can be finished and that the door really guards the tree.
+ * See docs/SPEC.md §6.3. Returns a list of problems; an empty list means the maze is valid.
+ */
+export function validateMaze(maze) {
+  if (!maze.start) return ["Maze has no start (S)."];
+  const problems = [];
+  if (!maze.tree) problems.push("Maze has no tree (T).");
+  if (maze.items.length === 0) problems.push("Maze has no items (*).");
+
+  const key = ({ col, row }) => `${col},${row}`;
+  const doorClosed = reachableFrom(maze, false);
+  const doorOpen = reachableFrom(maze, true);
+  for (const item of maze.items) {
+    if (!doorClosed.has(key(item))) {
+      problems.push(`Item at ${key(item)} can't be reached while the door is locked.`);
+    }
+  }
+  if (maze.tree) {
+    if (doorClosed.has(key(maze.tree))) problems.push("Tree can be reached without the door.");
+    if (!doorOpen.has(key(maze.tree))) problems.push("Tree can't be reached with the door open.");
+  }
+  return problems;
+}
+
+// Every "col,row" that can be walked to from the start.
+function reachableFrom(maze, doorOpen) {
+  const seen = new Set([`${maze.start.col},${maze.start.row}`]);
+  const queue = [maze.start];
+  while (queue.length > 0) {
+    const { col, row } = queue.pop();
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const next = { col: col + dc, row: row + dr };
+      const tile = tileAt(maze, next.col, next.row);
+      const key = `${next.col},${next.row}`;
+      if (tile === TILE.WALL || (tile === TILE.DOOR && !doorOpen) || seen.has(key)) continue;
+      seen.add(key);
+      queue.push(next);
+    }
+  }
+  return seen;
+}

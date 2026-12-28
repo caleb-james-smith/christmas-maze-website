@@ -9,19 +9,20 @@ export const LEVELS = [
   {
     id: 1,
     character: "Mouse",
+    characterIcon: "🐭",
     item: "Cheese",
     enemy: "Cat",
     timeLimit: 60, // seconds: 60 + 10 × (level − 1)
     enemySpeed: 2, // tiles per second (placeholder value)
     map: [
       "###############",
-      "#S....#.....*.#",
+      "#S..........*.#",
       "#.###.#.###.#.#",
       "#.#*..#...#.#.#",
       "#.#.#####.#.#.#",
       "#...#..E..#...#",
       "###.#.###.###.#",
-      "#*..#...#.....#",
+      "#*......#.....#",
       "#######D#######",
       "#.....T.......#",
       "###############",

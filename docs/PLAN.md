@@ -25,6 +25,7 @@ christmas-maze-website/
 │   ├── main.js         # Entry point, game loop, screen/state management
 │   ├── levels.js       # Level data (roster + maps), see SPEC §6
 │   ├── maze.js         # Parsing maps, tile queries, validation
+│   ├── game.js         # Level state and rules: moves, timer, restart
 │   ├── player.js       # Player movement and collision
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
@@ -50,11 +51,11 @@ christmas-maze-website/
 - [x] Parse one level map and draw walls and floor on the canvas
 - [x] Scale the canvas to fit the viewport
 
-### Phase 2 — Player movement
-- [ ] Keyboard input (arrow keys and WASD)
-- [ ] Tile-based movement with wall collision
-- [ ] Move counter and countdown timer in the HUD (60s for level 1, +10s for each level after)
-- [ ] Time running out restarts the level and resets the timer (no life lost)
+### Phase 2 — Player movement ✅
+- [x] Keyboard input (arrow keys and WASD)
+- [x] Tile-based movement with wall collision
+- [x] Move counter and countdown timer in the HUD (60s for level 1, +10s for each level after)
+- [x] Time running out restarts the level and resets the timer (no life lost)
 
 ### Phase 3 — Items
 - [ ] Draw items, and collect one when the player steps on it
@@ -76,7 +77,7 @@ christmas-maze-website/
 ### Phase 6 — All levels and polish
 - [ ] Build all 14 levels from the roster, getting harder as they go
   (for example, level 12 has more and faster hearts than level 8)
-- [ ] Level validation runs for every level
+- [ ] Level validation runs when each level loads (the tests already check every level)
 - [ ] Level intro screen showing the character, item, and enemy
 - [ ] Falling snow (respecting reduced motion), twinkling tree, pause
 - [ ] Mobile D-pad and swipe controls
