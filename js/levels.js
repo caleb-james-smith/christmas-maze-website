@@ -13,6 +13,7 @@ export const LEVELS = [
     item: "Cheese",
     itemIcon: "🧀",
     enemy: "Cat",
+    enemyIcon: "🐱",
     timeLimit: 60, // seconds: 60 + 10 × (level − 1)
     enemySpeed: 2, // tiles per second (placeholder value)
     map: [
@@ -21,13 +22,13 @@ export const LEVELS = [
       "#.###.#.###.#.#",
       "#.#*..#...#.#.#",
       "#.#.#####.#.#.#",
-      "#...#..E..#...#",
+      "#...#.....#...#",
       "###.#.###.###.#",
-      "#*......#.....#",
+      "#*.....E#.....#",
       "#######D#######",
       "#.....T.......#",
       "###############",
     ],
-    enemyPaths: [[[5, 5], [9, 5]]], // waypoints [col, row]; patrols back and forth
+    enemyPaths: [[[1, 7], [7, 7]]], // waypoints [col, row]; patrols back and forth
   },
 ];

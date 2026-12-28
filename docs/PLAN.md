@@ -25,12 +25,12 @@ christmas-maze-website/
 │   ├── main.js         # Entry point, game loop, screen/state management
 │   ├── levels.js       # Level data (roster + maps), see SPEC §6
 │   ├── maze.js         # Parsing maps, tile queries, validation
-│   ├── game.js         # Level state and rules: moves, timer, restart
+│   ├── game.js         # Level state and rules: moves, lives, timer, restart
 │   ├── player.js       # Player movement and collision
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
 │   ├── input.js        # Keyboard, D-pad, swipe
-│   ├── screens.js      # Title, level complete, and win screens
+│   ├── screens.js      # Title, level complete, game over, and win screens
 │   └── hud.js          # HUD and aria-live updates
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
@@ -68,12 +68,12 @@ christmas-maze-website/
 - [x] Reaching the tree completes the level
 - [x] Title, level complete, and win screens, plus restart
 
-### Phase 5 — Enemies
-- [ ] Patrol movement along the waypoints in the level data, at each level's `enemySpeed`
-- [ ] Detect when the player is caught, including when they swap tiles
-- [ ] Being caught costs 1 life and restarts the level
-- [ ] Lives (starting at 5) carry over between levels and show in the HUD
-- [ ] Game Over screen at 0 lives, which restarts from level 1 with full lives
+### Phase 5 — Enemies ✅
+- [x] Patrol movement along the waypoints in the level data, at each level's `enemySpeed`
+- [x] Detect when the player is caught, including when they swap tiles
+- [x] Being caught costs 1 life and restarts the level
+- [x] Lives (starting at 5) carry over between levels and show in the HUD
+- [x] Game Over screen at 0 lives, which restarts from level 1 with full lives
 
 ### Phase 6 — All levels and polish
 - [ ] Build all 14 levels from the roster, getting harder as they go

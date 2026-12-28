@@ -1,4 +1,4 @@
-// Full-screen panels: title, level complete and win. See docs/SPEC.md §7.2.
+// Full-screen panels: title, level complete, game over and win. See docs/SPEC.md §7.2.
 
 import { STATUS, startGame, continueGame, isLastLevel } from "./game.js";
 import { formatTime } from "./hud.js";
@@ -9,6 +9,7 @@ const SCREENS = {
     title: "Christmas Maze",
     lines: [
       "Collect every item to unlock the door, then reach the Christmas tree before time runs out.",
+      "Watch out for enemies: getting caught costs a life.",
       "Move with the arrow keys or W, A, S, D. Press R to restart the level.",
     ],
     button: "Start",
@@ -16,9 +17,15 @@ const SCREENS = {
   }),
   [STATUS.LEVEL_COMPLETE]: (game) => ({
     title: `Level ${game.level.id} complete!`,
-    lines: [`Time remaining: ${formatTime(game.timeLeft)}`, `Moves: ${game.moves}`],
+    lines: [`Time remaining: ${formatTime(game.timeLeft)}`, `Moves: ${game.moves}`, `Lives left: ${game.lives}`],
     button: isLastLevel(game) ? "Finish" : "Next Level",
     action: continueGame,
+  }),
+  [STATUS.GAME_OVER]: (game) => ({
+    title: "Game Over",
+    lines: [`You ran out of lives on level ${game.level.id}.`],
+    button: "Try Again",
+    action: startGame,
   }),
   [STATUS.WON]: () => ({
     title: "You win!",

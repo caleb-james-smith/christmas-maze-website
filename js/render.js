@@ -1,5 +1,5 @@
 // Canvas drawing. See docs/SPEC.md §7.3–7.4.
-// Draws walls, floor, door, tree, items and the player. Enemies still look like floor.
+// Draws walls, floor, door, tree, items, the player and enemies.
 
 import { isWall } from "./maze.js";
 import { isDoorOpen } from "./game.js";
@@ -47,7 +47,7 @@ export function createRenderer(canvas, container) {
   }
 
   function draw(game) {
-    const { maze, itemsLeft, player, level } = game;
+    const { maze, itemsLeft, player, enemies, level } = game;
     const t = tileSize;
     for (let row = 0; row < maze.height; row++) {
       for (let col = 0; col < maze.width; col++) {
@@ -65,6 +65,7 @@ export function createRenderer(canvas, container) {
     if (maze.tree) drawIcon(ctx, "🎄", maze.tree.col, maze.tree.row, t);
     for (const { col, row } of itemsLeft) drawIcon(ctx, level.itemIcon, col, row, t);
     drawIcon(ctx, level.characterIcon, player.col, player.row, t);
+    for (const { col, row } of enemies) drawIcon(ctx, level.enemyIcon, col, row, t);
   }
 
   return { resize, draw, get tileSize() { return tileSize; } };

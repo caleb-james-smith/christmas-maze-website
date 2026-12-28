@@ -23,7 +23,13 @@ const input = createInput({
   onRestart: () => requestRestart(game),
 });
 
-window.addEventListener("resize", () => renderer.resize(game.maze));
+function fitMaze() {
+  renderer.resize(game.maze);
+  renderer.draw(game); // resizing clears the canvas
+}
+window.addEventListener("resize", fitMaze);
+// The stage also changes size when the HUD wraps onto another line.
+new ResizeObserver(fitMaze).observe(stage);
 
 let lastTime = performance.now();
 let drawnLevel = game.levelIndex;

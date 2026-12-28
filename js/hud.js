@@ -4,6 +4,12 @@ import { STATUS, itemsCollected, isDoorOpen } from "./game.js";
 
 const LOW_TIME_SECONDS = 10;
 
+// Short messages shown over the maze before the level restarts.
+const MESSAGES = {
+  [STATUS.TIME_UP]: "Time's up!",
+  [STATUS.CAUGHT]: "Caught! −1 life",
+};
+
 /** Formats seconds as m:ss, rounding up so 0:00 appears only when time is really out. */
 export function formatTime(seconds) {
   const whole = Math.ceil(seconds);
@@ -13,6 +19,7 @@ export function formatTime(seconds) {
 export function createHud() {
   const levelLabel = document.getElementById("level-label");
   const items = document.getElementById("items");
+  const lives = document.getElementById("lives");
   const time = document.getElementById("time");
   const moves = document.getElementById("moves");
   const message = document.getElementById("message");
@@ -33,10 +40,12 @@ export function createHud() {
     setText(levelLabel, `Level ${game.level.id}: ${game.level.character}`);
     // An en space (\u2002), because emoji can be drawn wider than their text width.
     setText(items, `${game.level.itemIcon}\u2002${collected} / ${total}`);
+    setText(lives, `❤️\u2002${game.lives}`);
     setText(time, formatTime(game.timeLeft));
     setText(moves, String(game.moves));
     time.classList.toggle("low", low);
-    message.hidden = game.status !== STATUS.TIME_UP;
+    message.hidden = !(game.status in MESSAGES);
+    if (!message.hidden) setText(message, MESSAGES[game.status]);
     notice.hidden = game.status !== STATUS.PLAYING || game.doorNoticeLeft <= 0;
 
     announce(game, collected, total, low);
@@ -46,6 +55,10 @@ export function createHud() {
     const { status, levelIndex, attempts } = game;
     if (status === STATUS.TIME_UP && last.status !== status) {
       setText(announcer, "Time's up! Restarting the level.");
+    }
+    if (status === STATUS.CAUGHT && last.status !== status) {
+      const left = game.lives === 1 ? "1 life left" : `${game.lives} lives left`;
+      setText(announcer, `Caught! ${left}.`);
     }
     if (status !== STATUS.PLAYING) {
       last.status = status;

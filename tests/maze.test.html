@@ -21,8 +21,9 @@
     import { LEVELS } from "../js/levels.js";
     import {
       createGame, startGame, continueGame, requestRestart, movePlayer, updateGame,
-      itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS,
+      itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS, STARTING_LIVES,
     } from "../js/game.js";
+    import { validateEnemies } from "../js/enemies.js";
     import { formatTime } from "../js/hud.js";
 
     const results = [];
@@ -197,6 +198,84 @@
       assert(g.status === STATUS.LEVEL_COMPLETE, "ignored after completing");
     });
 
+    // Start, item, door and tree on the left; an enemy patrols cols 5-7 of the top corridor.
+    const enemyLevel = {
+      id: 1, character: "Test", timeLimit: 60, enemySpeed: 2,
+      map: ["#########", "#*S..E..#", "#D#######", "#T#######", "#########"],
+      enemyPaths: [[[5, 1], [7, 1]]],
+    };
+
+    test("enemies patrol back and forth at the level's speed", () => {
+      const g = startTestGame([enemyLevel]);
+      const cols = [];
+      for (let i = 0; i < 6; i++) { updateGame(g, 0.5); cols.push(g.enemies[0].col); }
+      assert(cols.join() === "6,7,6,5,6,7", cols.join());
+    });
+
+    test("an enemy walking into the player costs a life and restarts the level", () => {
+      const g = startTestGame([{ ...enemyLevel, enemyPaths: [[[7, 1], [1, 1]]] }]);
+      movePlayer(g, "left");
+      movePlayer(g, "right");
+      assert(isDoorOpen(g), "item collected first");
+      updateGame(g, 1.5);
+      assert(g.status === STATUS.CAUGHT && g.lives === STARTING_LIVES - 1, "caught");
+      assert(!movePlayer(g, "left"), "can't move while the message shows");
+      updateGame(g, MESSAGE_SECONDS);
+      assert(g.status === STATUS.PLAYING && g.lives === STARTING_LIVES - 1, "one life down");
+      assert(!isDoorOpen(g) && g.timeLeft === 60 && g.enemies[0].col === 5, "level reset");
+    });
+
+    test("the player can't slip past an enemy by swapping tiles", () => {
+      const g = startTestGame([{ ...enemyLevel, enemyPaths: [[[7, 1], [4, 1]]] }]);
+      movePlayer(g, "right");
+      updateGame(g, 0.49); // the enemy is about to step left, onto col 4
+      go(g, "right", "right");
+      assert(g.status === STATUS.CAUGHT && g.player.col === 5, "caught on the enemy's tile");
+    });
+
+    test("only one life is lost per catch, however long the frame", () => {
+      const g = startTestGame([{ ...enemyLevel, enemyPaths: [[[7, 1], [1, 1]]] }]);
+      updateGame(g, 10);
+      assert(g.lives === STARTING_LIVES - 1, `${g.lives} lives`);
+    });
+
+    test("running out of lives is Game Over, then level 1 with full lives", () => {
+      const g = startTestGame([doorLevel, enemyLevel]);
+      go(g, "right", "right", "right");
+      continueGame(g);
+      for (let i = 0; i < STARTING_LIVES; i++) {
+        assert(g.status === STATUS.PLAYING, `playing before catch ${i + 1}`);
+        go(g, "right", "right", "right");
+        updateGame(g, MESSAGE_SECONDS);
+      }
+      assert(g.status === STATUS.GAME_OVER && g.lives === 0, "game over");
+      startGame(g);
+      assert(g.level === doorLevel && g.lives === STARTING_LIVES, "back to level 1");
+    });
+
+    test("lives carry over to the next level; time-outs and R cost none", () => {
+      const g = startTestGame([enemyLevel, doorLevel]);
+      go(g, "right", "right", "right");
+      updateGame(g, MESSAGE_SECONDS);
+      requestRestart(g);
+      updateGame(g, 60);
+      assert(g.status === STATUS.TIME_UP, "time up");
+      updateGame(g, MESSAGE_SECONDS);
+      go(g, "left", "down", "down");
+      continueGame(g);
+      assert(g.level === doorLevel && g.lives === STARTING_LIVES - 1, `${g.lives} lives`);
+    });
+
+    test("enemy validation catches bad paths", () => {
+      const problems = (enemyPaths) =>
+        validateEnemies({ ...enemyLevel, enemyPaths }, parseMaze(enemyLevel.map)).length;
+      assert(problems([[[5, 1], [7, 1]]]) === 0, "good path");
+      assert(problems([]) === 1, "missing path");
+      assert(problems([[[5, 1], [8, 1]]]) === 1, "through a wall");
+      assert(problems([[[6, 1], [7, 1]]]) === 1, "doesn't include the spawn");
+      assert(problems([[[5, 1], [6, 2]]]) === 1, "diagonal");
+    });
+
     test("formats time as m:ss, rounding up", () => {
       assert(formatTime(60) === "1:00" && formatTime(59.2) === "1:00", "a minute");
       assert(formatTime(9.5) === "0:10" && formatTime(0) === "0:00", "seconds");
@@ -204,7 +283,8 @@
 
     LEVELS.forEach((level) => {
       test(`level ${level.id} (${level.character}) can be finished`, () => {
-        const problems = validateMaze(parseMaze(level.map));
+        const m = parseMaze(level.map);
+        const problems = [...validateMaze(m), ...validateEnemies(level, m)];
         assert(problems.length === 0, problems.join(" "));
       });
     });

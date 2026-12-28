@@ -54,6 +54,8 @@ have been collected.
   more and faster enemies.
 - **Heart (levels 8 and 12):** Heart is the enemy in both Mr. Potter's level (8) and The Grinch's
   level (12). Level 12 has **more hearts** than level 8, and they **move faster**.
+- Each `E` tile has one path in `enemyPaths`, paired in reading order (top to bottom, left to right).
+  The enemy starts on its `E` tile and turns back at each end of the path.
 - **Caught:** if an enemy and the player share a tile (or swap tiles), the player is caught and loses
   one life (see §3.5).
 
@@ -140,6 +142,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   item: "Cheese",
   itemIcon: "🧀", // emoji drawn for each item
   enemy: "Cat",
+  enemyIcon: "🐱", // emoji drawn for each enemy
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second (placeholder value)
   map: [
@@ -161,6 +164,7 @@ A small check runs when each level loads (and can also be run as a test) and con
 - Every item can be reached from `S` without passing through `D`.
 - `T` cannot be reached from `S` when `D` is treated as a wall, so the door really guards the tree.
 - `T` can be reached once `D` is open.
+- Every enemy has a path that starts on its `E` tile and stays clear of walls and the door.
 
 ## 7. Presentation
 
