@@ -53,7 +53,7 @@ christmas-maze-website/
 ### Phase 2 — Player movement
 - [ ] Keyboard input (arrow keys and WASD)
 - [ ] Tile-based movement with wall collision
-- [ ] Move counter and countdown timer in the HUD (60s for level 1, +30s for each level after)
+- [ ] Move counter and countdown timer in the HUD (60s for level 1, +10s for each level after)
 - [ ] Time running out restarts the level and resets the timer (no life lost)
 
 ### Phase 3 — Items

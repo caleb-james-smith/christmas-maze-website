@@ -71,9 +71,9 @@ have been collected.
 - If time runs out, the level restarts in the same way as after losing a life (§3.5), and the timer goes
   back to the full limit.
 - Running out of time does **not** cost a life.
-- Level 1 has **60 seconds**, and each level after that gets **30 seconds more** than the one before,
-  as the mazes get larger: `timeLimit = 60 + 30 × (level − 1)`.
-- This gives 60s, 90s, 120s, 150s, 180s, … up to 450s (7.5 minutes) for level 14.
+- Level 1 has **60 seconds**, and each level after that gets **10 seconds more** than the one before,
+  as the mazes get larger: `timeLimit = 60 + 10 × (level − 1)`.
+- This gives 60s, 70s, 80s, 90s, … up to 190s (3 minutes 10 seconds) for level 14.
 - Each level's limit is stored in its level data (`timeLimit`, in seconds), so a single level can still
   be adjusted after playtesting.
 
@@ -137,7 +137,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   character: "Mouse",
   item: "Cheese",
   enemy: "Cat",
-  timeLimit: 60, // seconds: 60 + 30 × (level − 1)
+  timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second (placeholder value)
   map: [
     "###########",
