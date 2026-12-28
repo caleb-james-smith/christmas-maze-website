@@ -86,13 +86,17 @@ function drawDoor(ctx, col, row, t, open) {
   ctx.fillRect(x + t - post, y, post, t);
 }
 
-// An emoji centred in its tile.
+// An emoji centred in its tile, with a light glow so dark ones show up on the floor.
 function drawIcon(ctx, icon, col, row, t) {
   ctx.font = `${Math.round(t * 0.72)}px system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#ffffff";
+  ctx.save();
+  ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+  ctx.shadowBlur = t * 0.2 * (window.devicePixelRatio || 1); // canvas shadows ignore scaling
   ctx.fillText(icon, (col + 0.5) * t, (row + 0.54) * t);
+  ctx.restore();
 }
 
 // A snowy block: light face, shaded bottom edge, bright top edge.

@@ -2,6 +2,8 @@
 
 import { LEVELS } from "./levels.js";
 import { createGame, movePlayer, requestRestart, updateGame, STATUS } from "./game.js";
+import { validateMaze } from "./maze.js";
+import { validateEnemies } from "./enemies.js";
 import { createRenderer } from "./render.js";
 import { createInput } from "./input.js";
 import { createHud } from "./hud.js";
@@ -31,6 +33,12 @@ window.addEventListener("resize", fitMaze);
 // The stage also changes size when the HUD wraps onto another line.
 new ResizeObserver(fitMaze).observe(stage);
 
+// Reports mistakes in the level data to the console. See docs/SPEC.md §6.3.
+function checkLevel() {
+  const problems = [...validateMaze(game.maze), ...validateEnemies(game.level, game.maze)];
+  for (const problem of problems) console.error(`Level ${game.level.id}: ${problem}`);
+}
+
 let lastTime = performance.now();
 let drawnLevel = game.levelIndex;
 function frame(now) {
@@ -45,6 +53,7 @@ function frame(now) {
   if (game.levelIndex !== drawnLevel) {
     renderer.resize(game.maze); // levels have different sizes
     drawnLevel = game.levelIndex;
+    checkLevel();
   }
   hud.update(game);
   screens.update();
@@ -52,6 +61,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+checkLevel();
 hud.update(game);
 screens.update();
 renderer.resize(game.maze);

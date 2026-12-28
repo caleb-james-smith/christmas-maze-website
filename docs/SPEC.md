@@ -144,7 +144,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   enemy: "Cat",
   enemyIcon: "🐱", // emoji drawn for each enemy
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
-  enemySpeed: 2, // tiles per second (placeholder value)
+  enemySpeed: 2, // tiles per second
   map: [
     "###########",
     "#S..*#...*#",

@@ -8,6 +8,7 @@ import { createEnemies, updateEnemy } from "./enemies.js";
 // The clock runs and the player can move only while PLAYING.
 export const STATUS = Object.freeze({
   TITLE: "title",
+  INTRO: "intro", // introduces the level before play begins
   PLAYING: "playing",
   TIME_UP: "time-up", // the "Time's up!" message is showing; the level restarts after it
   CAUGHT: "caught", // the "Caught!" message is showing; then a restart or Game Over
@@ -34,6 +35,11 @@ export function startGame(game) {
   loadLevel(game, 0);
 }
 
+/** Leaves the level intro and begins play. */
+export function beginLevel(game) {
+  if (game.status === STATUS.INTRO) game.status = STATUS.PLAYING;
+}
+
 /** Leaves the level complete screen for the next level, or the win screen after the last one. */
 export function continueGame(game) {
   if (game.status !== STATUS.LEVEL_COMPLETE) return;
@@ -54,6 +60,7 @@ function loadLevel(game, index) {
   game.levelIndex = index;
   game.level = game.levels[index];
   resetLevel(game);
+  game.status = STATUS.INTRO;
 }
 
 // Puts everything in the level back to how it began, including the full time limit.

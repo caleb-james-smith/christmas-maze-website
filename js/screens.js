@@ -1,6 +1,6 @@
-// Full-screen panels: title, level complete, game over and win. See docs/SPEC.md §7.2.
+// Full-screen panels: title, level intro, level complete, game over and win. See docs/SPEC.md §7.2.
 
-import { STATUS, startGame, continueGame, isLastLevel } from "./game.js";
+import { STATUS, startGame, beginLevel, continueGame, isLastLevel } from "./game.js";
 import { formatTime } from "./hud.js";
 
 // What each screen shows. `action` runs when its button is pressed.
@@ -14,6 +14,16 @@ const SCREENS = {
     ],
     button: "Start",
     action: startGame,
+  }),
+  [STATUS.INTRO]: ({ level }) => ({
+    title: `Level ${level.id}`,
+    lines: [
+      `${level.characterIcon}\u2002You are: ${level.character}`,
+      `${level.itemIcon}\u2002Collect: ${level.item}`,
+      `${level.enemyIcon}\u2002Avoid: ${level.enemy}`,
+    ],
+    button: "Go!",
+    action: beginLevel,
   }),
   [STATUS.LEVEL_COMPLETE]: (game) => ({
     title: `Level ${game.level.id} complete!`,

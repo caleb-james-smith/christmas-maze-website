@@ -5,7 +5,7 @@ Guide a Christmas character through each maze, collect every item to unlock the 
 Christmas tree, while avoiding the enemies along the way.
 
 ## Status
-In development: Phase 5 of 6 is done (level 1 is fully playable, with an enemy, lives, and Game Over). See the docs:
+In development: all 14 levels are playable; the rest of Phase 6 (polish and touch controls) remains. See the docs:
 - [docs/SPEC.md](docs/SPEC.md): game specification
 - [docs/PLAN.md](docs/PLAN.md): build plan and phases
 

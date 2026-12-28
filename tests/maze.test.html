@@ -20,7 +20,7 @@
     import { parseMaze, tileAt, isWall, validateMaze, TILE } from "../js/maze.js";
     import { LEVELS } from "../js/levels.js";
     import {
-      createGame, startGame, continueGame, requestRestart, movePlayer, updateGame,
+      createGame, startGame, beginLevel, continueGame, requestRestart, movePlayer, updateGame,
       itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS, STARTING_LIVES,
     } from "../js/game.js";
     import { validateEnemies } from "../js/enemies.js";
@@ -95,6 +95,7 @@
     function startTestGame(levels = [testLevel]) {
       const g = createGame(levels);
       startGame(g);
+      beginLevel(g);
       return g;
     }
     // Walk right: floor, item, door, tree.
@@ -147,12 +148,15 @@
       assert(g.player.col === 1 && g.player.row === 1, "back at the start");
     });
 
-    test("the title screen waits for Start", () => {
+    test("the title and intro screens hold the clock until play begins", () => {
       const g = createGame([testLevel]);
       updateGame(g, 5);
       assert(g.status === STATUS.TITLE && g.timeLeft === 60, "clock stopped");
       assert(!movePlayer(g, "down"), "can't move");
       startGame(g);
+      updateGame(g, 5);
+      assert(g.status === STATUS.INTRO && g.timeLeft === 60, "intro, clock stopped");
+      beginLevel(g);
       assert(g.status === STATUS.PLAYING, "playing");
     });
 
@@ -178,13 +182,15 @@
       const g = startTestGame([doorLevel, { ...doorLevel, id: 2, timeLimit: 70 }]);
       go(g, "right", "right", "right");
       continueGame(g);
+      beginLevel(g);
       assert(g.level.id === 2 && g.status === STATUS.PLAYING, "level 2");
       assert(g.timeLeft === 70 && g.moves === 0 && !isDoorOpen(g), "fresh level");
       go(g, "right", "right", "right");
       continueGame(g);
+      beginLevel(g);
       assert(g.status === STATUS.WON, "won");
       startGame(g);
-      assert(g.level.id === 1 && g.status === STATUS.PLAYING, "play again");
+      assert(g.level.id === 1 && g.status === STATUS.INTRO, "play again");
     });
 
     test("restart resets the level, but only during play", () => {
@@ -243,6 +249,7 @@
       const g = startTestGame([doorLevel, enemyLevel]);
       go(g, "right", "right", "right");
       continueGame(g);
+      beginLevel(g);
       for (let i = 0; i < STARTING_LIVES; i++) {
         assert(g.status === STATUS.PLAYING, `playing before catch ${i + 1}`);
         go(g, "right", "right", "right");
@@ -263,6 +270,7 @@
       updateGame(g, MESSAGE_SECONDS);
       go(g, "left", "down", "down");
       continueGame(g);
+      beginLevel(g);
       assert(g.level === doorLevel && g.lives === STARTING_LIVES - 1, `${g.lives} lives`);
     });
 
@@ -279,6 +287,21 @@
     test("formats time as m:ss, rounding up", () => {
       assert(formatTime(60) === "1:00" && formatTime(59.2) === "1:00", "a minute");
       assert(formatTime(9.5) === "0:10" && formatTime(0) === "0:00", "seconds");
+    });
+
+    test("there are 14 levels, each with 10 more seconds than the last", () => {
+      assert(LEVELS.length === 14, `${LEVELS.length} levels`);
+      LEVELS.forEach((level, i) => {
+        assert(level.id === i + 1, `level ${i + 1} has id ${level.id}`);
+        assert(level.timeLimit === 60 + 10 * i, `level ${level.id} time limit`);
+      });
+    });
+
+    test("level 12 has more and faster hearts than level 8", () => {
+      const [l8, l12] = [LEVELS[7], LEVELS[11]];
+      assert(l8.enemy === "Heart" && l12.enemy === "Heart", "both hearts");
+      assert(l12.enemyPaths.length > l8.enemyPaths.length, "more");
+      assert(l12.enemySpeed > l8.enemySpeed, "faster");
     });
 
     LEVELS.forEach((level) => {

@@ -22,7 +22,7 @@ christmas-maze-website/
 ├── css/
 │   └── style.css       # Layout, theme, overlays, mobile controls
 ├── js/
-│   ├── main.js         # Entry point, game loop, screen/state management
+│   ├── main.js         # Entry point and game loop
 │   ├── levels.js       # Level data (roster + maps), see SPEC §6
 │   ├── maze.js         # Parsing maps, tile queries, validation
 │   ├── game.js         # Level state and rules: moves, lives, timer, restart
@@ -30,7 +30,7 @@ christmas-maze-website/
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
 │   ├── input.js        # Keyboard, D-pad, swipe
-│   ├── screens.js      # Title, level complete, game over, and win screens
+│   ├── screens.js      # Title, intro, level complete, game over, and win screens
 │   └── hud.js          # HUD and aria-live updates
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
@@ -76,10 +76,10 @@ christmas-maze-website/
 - [x] Game Over screen at 0 lives, which restarts from level 1 with full lives
 
 ### Phase 6 — All levels and polish
-- [ ] Build all 14 levels from the roster, getting harder as they go
+- [x] Build all 14 levels from the roster, getting harder as they go
   (for example, level 12 has more and faster hearts than level 8)
-- [ ] Level validation runs when each level loads (the tests already check every level)
-- [ ] Level intro screen showing the character, item, and enemy
+- [x] Level validation runs when each level loads (the tests already check every level)
+- [x] Level intro screen showing the character, item, and enemy
 - [ ] Falling snow (respecting reduced motion), twinkling tree, pause
 - [ ] Mobile D-pad and swipe controls
 
