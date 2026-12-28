@@ -1,0 +1,93 @@
+# Christmas Maze — Project Plan
+
+> Status: **Draft v0.1**. The game itself is defined in [SPEC.md](SPEC.md).
+
+## Approach
+
+The docs come first. No code is written until SPEC.md is reviewed and agreed. After that, the game is
+built in small phases, and each phase ends with a game that runs and can be played in the browser.
+
+## Tech Stack
+
+- Plain HTML, CSS, and JavaScript in separate files
+- No frameworks, no bundler, and no build step
+- JavaScript is split into ES modules (`<script type="module">`), so serve the folder locally with any
+  static server (for example `python3 -m http.server`) rather than opening it as `file://`
+
+## Proposed File Layout
+
+```
+christmas-maze-website/
+├── index.html          # Page shell: canvas, HUD, screens
+├── css/
+│   └── style.css       # Layout, theme, overlays, mobile controls
+├── js/
+│   ├── main.js         # Entry point, game loop, screen/state management
+│   ├── levels.js       # Level data (roster + maps), see SPEC §6
+│   ├── maze.js         # Parsing maps, tile queries, validation
+│   ├── player.js       # Player movement and collision
+│   ├── enemies.js      # Enemy patrol logic
+│   ├── render.js       # Canvas drawing
+│   ├── input.js        # Keyboard, D-pad, swipe
+│   └── hud.js          # HUD and aria-live updates
+├── tests/
+│   └── maze.test.html  # Browser-run checks for maze logic and level validation
+└── docs/
+    ├── PLAN.md
+    └── SPEC.md
+```
+
+## Phases
+
+### Phase 0 — Documentation (in progress)
+- [x] Draft SPEC.md and PLAN.md
+- [x] Add the character list to the level roster
+- [ ] Fill in items and enemies for each level
+- [ ] Resolve the open questions in SPEC §9
+
+### Phase 1 — Skeleton and static maze
+- [ ] `index.html`, `style.css`, and `main.js` wired together
+- [ ] Parse one level map and draw walls and floor on the canvas
+- [ ] Scale the canvas to fit the viewport
+
+### Phase 2 — Player movement
+- [ ] Keyboard input (arrow keys and WASD)
+- [ ] Tile-based movement with wall collision
+- [ ] Move counter and timer in the HUD
+
+### Phase 3 — Items
+- [ ] Draw items, and collect one when the player steps on it
+- [ ] Show collected out of total in the HUD, announced through `aria-live`
+
+### Phase 4 — Locked door and Christmas tree
+- [ ] The door blocks movement while items remain
+- [ ] The door unlocks on the last item, and the "Door unlocked!" message appears
+- [ ] Reaching the tree completes the level
+- [ ] Title, level complete, and win screens, plus restart
+
+### Phase 5 — Enemies
+- [ ] Patrol movement along the waypoints in the level data
+- [ ] Detect when the player is caught, including when they swap tiles
+- [ ] Apply the caught consequence (default: restart the level)
+
+### Phase 6 — All levels and polish
+- [ ] Build all 14 levels from the roster, getting harder as they go
+- [ ] Level validation runs for every level
+- [ ] Level intro screen showing the character, item, and enemy
+- [ ] Falling snow (respecting reduced motion), twinkling tree, pause
+- [ ] Mobile D-pad and swipe controls
+
+## Testing
+
+- **Automated:** `tests/maze.test.html` runs the maze logic checks in the browser, covering map parsing,
+  collision, door locking, and the level validation rules in SPEC §6.3 for every level.
+- **Manual:** at the end of each phase, play it in Chrome, Firefox, and Safari, plus one mobile browser.
+- **Per-phase checklist:** each phase is done when its boxes are ticked, nothing errors in the console,
+  and the game is still playable from the title screen through the last finished feature.
+
+## Definition of Done (v1)
+
+- All 14 levels are playable from start to finish, each with its own character, item, and enemy.
+- No level can be finished without collecting every item.
+- The game can be played with the keyboard and on touch screens.
+- SPEC.md matches what was built.
