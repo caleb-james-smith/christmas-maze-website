@@ -46,7 +46,8 @@ export function createRenderer(canvas, container) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(game) {
+  /** Draws the level. `time` in seconds drives the tree's twinkle; null keeps it still. */
+  function draw(game, time = null) {
     const { maze, itemsLeft, player, enemies, level } = game;
     const t = tileSize;
     for (let row = 0; row < maze.height; row++) {
@@ -62,6 +63,7 @@ export function createRenderer(canvas, container) {
       }
     }
     for (const { col, row } of maze.doors) drawDoor(ctx, col, row, t, isDoorOpen(game));
+    if (maze.tree && isDoorOpen(game)) drawTreeGlow(ctx, maze.tree.col, maze.tree.row, t, time);
     if (maze.tree) drawIcon(ctx, "🎄", maze.tree.col, maze.tree.row, t);
     for (const { col, row } of itemsLeft) drawIcon(ctx, level.itemIcon, col, row, t);
     drawIcon(ctx, level.characterIcon, player.col, player.row, t);
@@ -84,6 +86,39 @@ function drawDoor(ctx, col, row, t, open) {
   ctx.fillStyle = COLORS.doorFrame;
   ctx.fillRect(x, y, post, t);
   ctx.fillRect(x + t - post, y, post, t);
+}
+
+// Golden light around the tree once it can be reached. It pulses and sparkles when animated.
+function drawTreeGlow(ctx, col, row, t, time) {
+  const x = (col + 0.5) * t;
+  const y = (row + 0.5) * t;
+  const pulse = time === null ? 0.5 : 0.5 + 0.5 * Math.sin(time * 3);
+  const radius = t * (1 + 0.3 * pulse);
+  const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  glow.addColorStop(0, "rgba(255, 205, 80, 0.95)");
+  glow.addColorStop(1, "rgba(255, 205, 80, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  if (time === null) return;
+
+  ctx.fillStyle = "#fffbe0";
+  const sparkles = 6;
+  for (let i = 0; i < sparkles; i++) {
+    const angle = (i / sparkles) * 2 * Math.PI + time * 0.4;
+    const size = t * 0.16 * Math.max(0, Math.sin(time * 4 + i * 2));
+    drawSparkle(ctx, x + Math.cos(angle) * t * 0.7, y + Math.sin(angle) * t * 0.7, size);
+  }
+}
+
+// A thin four-pointed star.
+function drawSparkle(ctx, x, y, size) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? size : size * 0.3;
+    const angle = (i * Math.PI) / 4;
+    ctx.lineTo(x + Math.cos(angle) * r, y + Math.sin(angle) * r);
+  }
+  ctx.fill();
 }
 
 // An emoji centred in its tile, with a light glow so dark ones show up on the floor.

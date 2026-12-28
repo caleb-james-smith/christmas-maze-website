@@ -20,7 +20,7 @@
     import { parseMaze, tileAt, isWall, validateMaze, TILE } from "../js/maze.js";
     import { LEVELS } from "../js/levels.js";
     import {
-      createGame, startGame, beginLevel, continueGame, requestRestart, movePlayer, updateGame,
+      createGame, startGame, beginLevel, togglePause, continueGame, requestRestart, movePlayer, updateGame,
       itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS, STARTING_LIVES,
     } from "../js/game.js";
     import { validateEnemies } from "../js/enemies.js";
@@ -100,6 +100,13 @@
     }
     // Walk right: floor, item, door, tree.
     const doorLevel = { id: 1, character: "Test", timeLimit: 60, map: ["#######", "#.S*DT#", "#######"] };
+    // Start, item, door and tree on the left; an enemy patrols cols 5-7 of the top corridor.
+    const enemyLevel = {
+      id: 1, character: "Test", timeLimit: 60, enemySpeed: 2,
+      map: ["#########", "#*S..E..#", "#D#######", "#T#######", "#########"],
+      enemyPaths: [[[5, 1], [7, 1]]],
+    };
+
     const go = (g, ...directions) => directions.map((d) => movePlayer(g, d));
 
     test("player starts on S and moves onto open tiles", () => {
@@ -193,6 +200,30 @@
       assert(g.level.id === 1 && g.status === STATUS.INTRO, "play again");
     });
 
+    test("pausing stops the clock, enemies and player until resumed", () => {
+      const g = startTestGame([enemyLevel]);
+      togglePause(g);
+      assert(g.status === STATUS.PAUSED, "paused");
+      updateGame(g, 5);
+      assert(g.timeLeft === 60 && g.enemies[0].col === 5, "clock and enemies stopped");
+      assert(!movePlayer(g, "left"), "can't move");
+      togglePause(g);
+      assert(g.status === STATUS.PLAYING && movePlayer(g, "left"), "playing again");
+    });
+
+    test("pause is ignored outside play", () => {
+      const g = createGame([doorLevel]);
+      togglePause(g);
+      assert(g.status === STATUS.TITLE, "title");
+      startGame(g);
+      togglePause(g);
+      assert(g.status === STATUS.INTRO, "intro");
+      beginLevel(g);
+      go(g, "right", "right", "right");
+      togglePause(g);
+      assert(g.status === STATUS.LEVEL_COMPLETE, "level complete");
+    });
+
     test("restart resets the level, but only during play", () => {
       const g = startTestGame([doorLevel]);
       movePlayer(g, "right");
@@ -203,13 +234,6 @@
       requestRestart(g);
       assert(g.status === STATUS.LEVEL_COMPLETE, "ignored after completing");
     });
-
-    // Start, item, door and tree on the left; an enemy patrols cols 5-7 of the top corridor.
-    const enemyLevel = {
-      id: 1, character: "Test", timeLimit: 60, enemySpeed: 2,
-      map: ["#########", "#*S..E..#", "#D#######", "#T#######", "#########"],
-      enemyPaths: [[[5, 1], [7, 1]]],
-    };
 
     test("enemies patrol back and forth at the level's speed", () => {
       const g = startTestGame([enemyLevel]);

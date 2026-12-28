@@ -1,6 +1,6 @@
 // Keyboard input. See docs/SPEC.md §5.
 // A key press moves once right away; holding it repeats the move at a fixed rate.
-// R restarts the level.
+// R restarts the level, and P or Esc pauses it.
 
 const KEY_DIRECTIONS = {
   ArrowUp: "up",
@@ -17,7 +17,7 @@ const KEY_DIRECTIONS = {
 const FIRST_REPEAT_SECONDS = 0.2; // long enough that a tap moves exactly one tile
 const REPEAT_SECONDS = 0.11;
 
-export function createInput({ onMove, onRestart }) {
+export function createInput({ onMove, onRestart, onPause }) {
   let held = []; // key codes, most recently pressed last
   let untilRepeat = 0;
 
@@ -28,6 +28,7 @@ export function createInput({ onMove, onRestart }) {
   window.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return; // leave Ctrl/Cmd+R alone
     if (event.code === "KeyR" && !event.repeat) onRestart();
+    if ((event.code === "KeyP" || event.code === "Escape") && !event.repeat) onPause();
     const direction = KEY_DIRECTIONS[event.code];
     if (!direction) return;
     event.preventDefault(); // stop the arrow keys scrolling the page

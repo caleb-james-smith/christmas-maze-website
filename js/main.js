@@ -1,10 +1,11 @@
 // Entry point: connects input, game state, HUD, screens and drawing in one loop.
 
 import { LEVELS } from "./levels.js";
-import { createGame, movePlayer, requestRestart, updateGame, STATUS } from "./game.js";
+import { createGame, movePlayer, requestRestart, togglePause, updateGame, STATUS } from "./game.js";
 import { validateMaze } from "./maze.js";
 import { validateEnemies } from "./enemies.js";
 import { createRenderer } from "./render.js";
+import { createSnow } from "./snow.js";
 import { createInput } from "./input.js";
 import { createHud } from "./hud.js";
 import { createScreens } from "./screens.js";
@@ -15,21 +16,30 @@ const MAX_STEP_SECONDS = 0.25;
 
 const canvas = document.getElementById("maze");
 const stage = document.getElementById("stage");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const game = createGame(LEVELS);
 const renderer = createRenderer(canvas, stage);
+const snow = createSnow(document.getElementById("snow"));
 const hud = createHud();
 const screens = createScreens(game);
 const input = createInput({
   onMove: (direction) => movePlayer(game, direction),
   onRestart: () => requestRestart(game),
+  onPause: () => togglePause(game),
 });
+
+// The tree twinkles over time, unless the player prefers reduced motion.
+function drawMaze() {
+  renderer.draw(game, reducedMotion.matches ? null : performance.now() / 1000);
+}
 
 function fitMaze() {
   renderer.resize(game.maze);
-  renderer.draw(game); // resizing clears the canvas
+  drawMaze(); // resizing clears the canvas
 }
 window.addEventListener("resize", fitMaze);
+window.addEventListener("resize", snow.resize);
 // The stage also changes size when the HUD wraps onto another line.
 new ResizeObserver(fitMaze).observe(stage);
 
@@ -57,7 +67,8 @@ function frame(now) {
   }
   hud.update(game);
   screens.update();
-  renderer.draw(game);
+  snow.update(seconds, reducedMotion.matches);
+  drawMaze();
   requestAnimationFrame(frame);
 }
 

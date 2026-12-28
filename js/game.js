@@ -10,6 +10,7 @@ export const STATUS = Object.freeze({
   TITLE: "title",
   INTRO: "intro", // introduces the level before play begins
   PLAYING: "playing",
+  PAUSED: "paused",
   TIME_UP: "time-up", // the "Time's up!" message is showing; the level restarts after it
   CAUGHT: "caught", // the "Caught!" message is showing; then a restart or Game Over
   GAME_OVER: "game-over",
@@ -38,6 +39,12 @@ export function startGame(game) {
 /** Leaves the level intro and begins play. */
 export function beginLevel(game) {
   if (game.status === STATUS.INTRO) game.status = STATUS.PLAYING;
+}
+
+/** Pauses the level, or resumes it if already paused. Ignored on other screens. */
+export function togglePause(game) {
+  if (game.status === STATUS.PLAYING) game.status = STATUS.PAUSED;
+  else if (game.status === STATUS.PAUSED) game.status = STATUS.PLAYING;
 }
 
 /** Leaves the level complete screen for the next level, or the win screen after the last one. */

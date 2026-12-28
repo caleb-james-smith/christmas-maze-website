@@ -29,8 +29,9 @@ christmas-maze-website/
 │   ├── player.js       # Player movement and collision
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
+│   ├── snow.js         # Falling snow background
 │   ├── input.js        # Keyboard, D-pad, swipe
-│   ├── screens.js      # Title, intro, level complete, game over, and win screens
+│   ├── screens.js      # Title, intro, pause, level complete, game over, and win screens
 │   └── hud.js          # HUD and aria-live updates
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
@@ -80,7 +81,7 @@ christmas-maze-website/
   (for example, level 12 has more and faster hearts than level 8)
 - [x] Level validation runs when each level loads (the tests already check every level)
 - [x] Level intro screen showing the character, item, and enemy
-- [ ] Falling snow (respecting reduced motion), twinkling tree, pause
+- [x] Falling snow (respecting reduced motion), twinkling tree, pause
 - [ ] Mobile D-pad and swipe controls
 
 ## Testing
