@@ -117,6 +117,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
 | R                        | Restart level             |
 | On-screen D-pad (mobile) | Move                      |
 | Swipe (mobile)           | Move one tile per swipe   |
+| On-screen buttons (mobile) | Pause, restart level    |
 
 ## 6. Maze and Level Data
 

@@ -107,6 +107,8 @@ body {
 .stage {
   position: relative;
   flex: 1;
+  min-width: 0;
+  touch-action: pinch-zoom; /* one finger swipes to move; two can still zoom */
   min-height: 0;
   display: flex;
   align-items: center;
@@ -196,4 +198,126 @@ body {
 .screen button:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+.touch-controls {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    height: 100dvh; /* stays clear of the phone browser's own toolbars */
+  }
+
+  .touch-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem 1rem;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Hidden but still taking up space, so the maze doesn't change size. */
+  .touch-controls.inactive {
+    visibility: hidden;
+  }
+
+  .touch-controls button {
+    border: 2px solid rgba(244, 248, 252, 0.35);
+    border-radius: 10px;
+    background: #1b3f63;
+    color: var(--snow);
+    font: inherit;
+    font-weight: 600;
+    touch-action: manipulation;
+  }
+
+  .touch-controls button:active {
+    background: var(--green);
+  }
+
+  .touch-controls > button {
+    min-height: 48px;
+    padding: 0 0.9rem;
+  }
+
+  .d-pad {
+    display: grid;
+    grid-template: repeat(3, 56px) / repeat(3, 56px);
+    touch-action: none;
+  }
+
+  .touch-controls .d-pad button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    touch-action: none;
+  }
+
+  /* An arrowhead, turned to point each way. */
+  .d-pad button::before {
+    content: "";
+    border: 11px solid transparent;
+    border-top-width: 0;
+    border-bottom: 17px solid var(--snow);
+  }
+
+  .d-pad [data-direction="up"] { grid-area: 1 / 2; }
+  .d-pad [data-direction="left"] { grid-area: 2 / 1; }
+  .d-pad [data-direction="right"] { grid-area: 2 / 3; }
+  .d-pad [data-direction="down"] { grid-area: 3 / 2; }
+  .d-pad [data-direction="left"]::before { transform: rotate(-90deg); }
+  .d-pad [data-direction="right"]::before { transform: rotate(90deg); }
+  .d-pad [data-direction="down"]::before { transform: rotate(180deg); }
+}
+
+/* Narrow phones: stack Pause and Restart beside the pad so the row fits. */
+@media (pointer: coarse) and (max-width: 385px) {
+  .touch-controls {
+    grid-template-columns: 1fr auto;
+  }
+
+  .d-pad {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
+/* On its side, a phone has more room beside the maze than below it. */
+@media (pointer: coarse) and (orientation: landscape) {
+  body {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  }
+
+  .top-bar {
+    grid-column: 1 / -1;
+  }
+
+  .touch-controls {
+    grid-template-columns: auto auto;
+    align-content: center;
+  }
+
+  .d-pad {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+}
+
+/* Short screens, such as phones on their side, need the space for the maze. */
+@media (max-height: 480px) {
+  .top-bar {
+    padding-block: 0.3rem;
+  }
+
+  .stage {
+    padding: 0.75rem;
+  }
+
+  .screen {
+    font-size: 1rem;
+  }
 }

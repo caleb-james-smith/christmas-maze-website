@@ -32,5 +32,17 @@
       <button id="screen-button" type="button"></button>
     </section>
   </main>
+
+  <!-- Shown only on touch devices: see css/style.css. -->
+  <div id="touch-controls" class="touch-controls">
+    <button id="pause-button" type="button">Pause</button>
+    <div id="d-pad" class="d-pad" role="group" aria-label="Move">
+      <button type="button" data-direction="up" aria-label="Up"></button>
+      <button type="button" data-direction="left" aria-label="Left"></button>
+      <button type="button" data-direction="right" aria-label="Right"></button>
+      <button type="button" data-direction="down" aria-label="Down"></button>
+    </div>
+    <button id="restart-button" type="button">Restart</button>
+  </div>
 </body>
 </html>

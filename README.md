@@ -5,7 +5,7 @@ Guide a Christmas character through each maze, collect every item to unlock the 
 Christmas tree, while avoiding the enemies along the way.
 
 ## Status
-In development: all 14 levels are playable; only the touch controls in Phase 6 remain. See the docs:
+In development: all 6 phases are built and all 14 levels are playable; testing in other browsers and on phones remains. See the docs:
 - [docs/SPEC.md](docs/SPEC.md): game specification
 - [docs/PLAN.md](docs/PLAN.md): build plan and phases
 

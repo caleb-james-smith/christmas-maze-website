@@ -24,6 +24,7 @@
       itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS, STARTING_LIVES,
     } from "../js/game.js";
     import { validateEnemies } from "../js/enemies.js";
+    import { directionOf } from "../js/touch.js";
     import { formatTime } from "../js/hud.js";
 
     const results = [];
@@ -306,6 +307,12 @@
       assert(problems([[[5, 1], [8, 1]]]) === 1, "through a wall");
       assert(problems([[[6, 1], [7, 1]]]) === 1, "doesn't include the spawn");
       assert(problems([[[5, 1], [6, 2]]]) === 1, "diagonal");
+    });
+
+    test("swipes use the main direction and ignore taps", () => {
+      assert(directionOf(30, 10, 24) === "right" && directionOf(-30, 10, 24) === "left", "sideways");
+      assert(directionOf(5, 40, 24) === "down" && directionOf(5, -40, 24) === "up", "up and down");
+      assert(directionOf(10, -8, 24) === null, "a tap");
     });
 
     test("formats time as m:ss, rounding up", () => {

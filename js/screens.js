@@ -2,6 +2,7 @@
 
 import { STATUS, startGame, beginLevel, togglePause, continueGame, isLastLevel } from "./game.js";
 import { formatTime } from "./hud.js";
+import { isTouchDevice } from "./touch.js";
 
 // What each screen shows. `action` runs when its button is pressed.
 const SCREENS = {
@@ -10,7 +11,9 @@ const SCREENS = {
     lines: [
       "Collect every item to unlock the door, then reach the Christmas tree before time runs out.",
       "Watch out for enemies: getting caught costs a life.",
-      "Move with the arrow keys or W, A, S, D. Press P to pause or R to restart the level.",
+      isTouchDevice()
+        ? "Move with the arrow pad, or swipe on the maze."
+        : "Move with the arrow keys or W, A, S, D. Press P to pause or R to restart the level.",
     ],
     button: "Start",
     action: startGame,
@@ -27,7 +30,7 @@ const SCREENS = {
   }),
   [STATUS.PAUSED]: () => ({
     title: "Paused",
-    lines: ["Press P or Esc to carry on."],
+    lines: isTouchDevice() ? [] : ["Press P or Esc to carry on."],
     button: "Resume",
     action: togglePause,
   }),
@@ -56,6 +59,7 @@ export function createScreens(game) {
   const title = document.getElementById("screen-title");
   const text = document.getElementById("screen-text");
   const button = document.getElementById("screen-button");
+  const touchControls = document.getElementById("touch-controls");
   let shown = null;
   let action = null;
 
@@ -67,6 +71,7 @@ export function createScreens(game) {
     shown = game.status;
     const content = SCREENS[shown]?.(game);
     screen.hidden = !content;
+    touchControls.classList.toggle("inactive", Boolean(content));
     action = content?.action ?? null;
     if (!content) return;
 

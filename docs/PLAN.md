@@ -30,7 +30,8 @@ christmas-maze-website/
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
 │   ├── snow.js         # Falling snow background
-│   ├── input.js        # Keyboard, D-pad, swipe
+│   ├── input.js        # Keyboard, and repeating held moves
+│   ├── touch.js        # D-pad, swipes, pause and restart buttons
 │   ├── screens.js      # Title, intro, pause, level complete, game over, and win screens
 │   └── hud.js          # HUD and aria-live updates
 ├── tests/
@@ -76,13 +77,13 @@ christmas-maze-website/
 - [x] Lives (starting at 5) carry over between levels and show in the HUD
 - [x] Game Over screen at 0 lives, which restarts from level 1 with full lives
 
-### Phase 6 — All levels and polish
+### Phase 6 — All levels and polish ✅
 - [x] Build all 14 levels from the roster, getting harder as they go
   (for example, level 12 has more and faster hearts than level 8)
 - [x] Level validation runs when each level loads (the tests already check every level)
 - [x] Level intro screen showing the character, item, and enemy
 - [x] Falling snow (respecting reduced motion), twinkling tree, pause
-- [ ] Mobile D-pad and swipe controls
+- [x] Mobile D-pad and swipe controls
 
 ## Testing
 

@@ -7,6 +7,7 @@ import { validateEnemies } from "./enemies.js";
 import { createRenderer } from "./render.js";
 import { createSnow } from "./snow.js";
 import { createInput } from "./input.js";
+import { connectTouchControls } from "./touch.js";
 import { createHud } from "./hud.js";
 import { createScreens } from "./screens.js";
 
@@ -23,11 +24,13 @@ const renderer = createRenderer(canvas, stage);
 const snow = createSnow(document.getElementById("snow"));
 const hud = createHud();
 const screens = createScreens(game);
-const input = createInput({
+const actions = {
   onMove: (direction) => movePlayer(game, direction),
   onRestart: () => requestRestart(game),
   onPause: () => togglePause(game),
-});
+};
+const input = createInput(actions);
+connectTouchControls({ input, ...actions });
 
 // The tree twinkles over time, unless the player prefers reduced motion.
 function drawMaze() {

@@ -1,5 +1,5 @@
-// Keyboard input. See docs/SPEC.md §5.
-// A key press moves once right away; holding it repeats the move at a fixed rate.
+// Keyboard input, and repeating moves while a key or the D-pad is held. See docs/SPEC.md §5.
+// A press moves once right away; holding it repeats the move at a fixed rate.
 // R restarts the level, and P or Esc pauses it.
 
 const KEY_DIRECTIONS = {
@@ -18,11 +18,22 @@ const FIRST_REPEAT_SECONDS = 0.2; // long enough that a tap moves exactly one ti
 const REPEAT_SECONDS = 0.11;
 
 export function createInput({ onMove, onRestart, onPause }) {
-  let held = []; // key codes, most recently pressed last
+  let held = []; // { source, direction } for each key or pad held, most recent last
   let untilRepeat = 0;
 
   function clear() {
     held = [];
+  }
+
+  function release(source) {
+    held = held.filter((press) => press.source !== source);
+  }
+
+  function press(source, direction) {
+    release(source);
+    held.push({ source, direction });
+    untilRepeat = FIRST_REPEAT_SECONDS;
+    onMove(direction);
   }
 
   window.addEventListener("keydown", (event) => {
@@ -33,15 +44,10 @@ export function createInput({ onMove, onRestart, onPause }) {
     if (!direction) return;
     event.preventDefault(); // stop the arrow keys scrolling the page
     if (event.repeat) return; // we do our own repeating
-    held = held.filter((code) => code !== event.code);
-    held.push(event.code);
-    untilRepeat = FIRST_REPEAT_SECONDS;
-    onMove(direction);
+    press(event.code, direction);
   });
 
-  window.addEventListener("keyup", (event) => {
-    held = held.filter((code) => code !== event.code);
-  });
+  window.addEventListener("keyup", (event) => release(event.code));
 
   // Key-up events are missed while the page is unfocused, so let go of everything.
   window.addEventListener("blur", clear);
@@ -51,9 +57,9 @@ export function createInput({ onMove, onRestart, onPause }) {
     untilRepeat -= seconds;
     while (untilRepeat <= 0 && held.length > 0) {
       untilRepeat += REPEAT_SECONDS;
-      onMove(KEY_DIRECTIONS[held[held.length - 1]]);
+      onMove(held[held.length - 1].direction);
     }
   }
 
-  return { update, clear };
+  return { press, release, update, clear };
 }
