@@ -93,6 +93,12 @@ export function isWall(maze, col, row) {
   return tileAt(maze, col, row) === TILE.WALL;
 }
 
+/** Whether a tile stops movement: walls always do, and the door does while it is locked. */
+export function isBlocked(maze, col, row, doorOpen) {
+  const tile = tileAt(maze, col, row);
+  return tile === TILE.WALL || (tile === TILE.DOOR && !doorOpen);
+}
+
 /**
  * Checks that a level can be finished and that the door really guards the tree.
  * See docs/SPEC.md §6.3. Returns a list of problems; an empty list means the maze is valid.
@@ -126,9 +132,8 @@ function reachableFrom(maze, doorOpen) {
     const { col, row } = queue.pop();
     for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const next = { col: col + dc, row: row + dr };
-      const tile = tileAt(maze, next.col, next.row);
       const key = `${next.col},${next.row}`;
-      if (tile === TILE.WALL || (tile === TILE.DOOR && !doorOpen) || seen.has(key)) continue;
+      if (isBlocked(maze, next.col, next.row, doorOpen) || seen.has(key)) continue;
       seen.add(key);
       queue.push(next);
     }

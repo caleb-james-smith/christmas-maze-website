@@ -30,6 +30,7 @@ christmas-maze-website/
 │   ├── enemies.js      # Enemy patrol logic
 │   ├── render.js       # Canvas drawing
 │   ├── input.js        # Keyboard, D-pad, swipe
+│   ├── screens.js      # Title, level complete, and win screens
 │   └── hud.js          # HUD and aria-live updates
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
@@ -61,11 +62,11 @@ christmas-maze-website/
 - [x] Draw items, and collect one when the player steps on it
 - [x] Show collected out of total in the HUD, announced through `aria-live`
 
-### Phase 4 — Locked door and Christmas tree
-- [ ] The door blocks movement while items remain
-- [ ] The door unlocks on the last item, and the "Door unlocked!" message appears
-- [ ] Reaching the tree completes the level
-- [ ] Title, level complete, and win screens, plus restart
+### Phase 4 — Locked door and Christmas tree ✅
+- [x] The door blocks movement while items remain
+- [x] The door unlocks on the last item, and the "Door unlocked!" message appears
+- [x] Reaching the tree completes the level
+- [x] Title, level complete, and win screens, plus restart
 
 ### Phase 5 — Enemies
 - [ ] Patrol movement along the waypoints in the level data, at each level's `enemySpeed`

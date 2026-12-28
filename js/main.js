@@ -1,10 +1,11 @@
-// Entry point: connects input, game state, HUD and drawing in one loop.
+// Entry point: connects input, game state, HUD, screens and drawing in one loop.
 
 import { LEVELS } from "./levels.js";
-import { createGame, movePlayer, updateGame, STATUS } from "./game.js";
+import { createGame, movePlayer, requestRestart, updateGame, STATUS } from "./game.js";
 import { createRenderer } from "./render.js";
 import { createInput } from "./input.js";
 import { createHud } from "./hud.js";
+import { createScreens } from "./screens.js";
 
 // Browsers stop animation frames in hidden tabs. Capping the step means the
 // clock pauses while the player is away instead of jumping on return.
@@ -13,28 +14,39 @@ const MAX_STEP_SECONDS = 0.25;
 const canvas = document.getElementById("maze");
 const stage = document.getElementById("stage");
 
-const game = createGame(LEVELS[0]);
+const game = createGame(LEVELS);
 const renderer = createRenderer(canvas, stage);
 const hud = createHud();
-const input = createInput((direction) => movePlayer(game, direction));
+const screens = createScreens(game);
+const input = createInput({
+  onMove: (direction) => movePlayer(game, direction),
+  onRestart: () => requestRestart(game),
+});
 
 window.addEventListener("resize", () => renderer.resize(game.maze));
 
 let lastTime = performance.now();
+let drawnLevel = game.levelIndex;
 function frame(now) {
   const seconds = Math.min(Math.max(0, now - lastTime) / 1000, MAX_STEP_SECONDS);
   lastTime = now;
 
   input.update(seconds);
   updateGame(game, seconds);
-  // Drop held keys so the player doesn't run off as soon as the level restarts.
+  // Drop held keys so the player doesn't run off as soon as play resumes.
   if (game.status !== STATUS.PLAYING) input.clear();
 
+  if (game.levelIndex !== drawnLevel) {
+    renderer.resize(game.maze); // levels have different sizes
+    drawnLevel = game.levelIndex;
+  }
   hud.update(game);
+  screens.update();
   renderer.draw(game);
   requestAnimationFrame(frame);
 }
 
 hud.update(game);
+screens.update();
 renderer.resize(game.maze);
 requestAnimationFrame(frame);

@@ -1,6 +1,6 @@
-// HUD and screen-reader announcements. See docs/SPEC.md §7.1 and §7.5.
+// HUD, short messages and screen-reader announcements. See docs/SPEC.md §7.1 and §7.5.
 
-import { STATUS, itemsCollected } from "./game.js";
+import { STATUS, itemsCollected, isDoorOpen } from "./game.js";
 
 const LOW_TIME_SECONDS = 10;
 
@@ -16,41 +16,53 @@ export function createHud() {
   const time = document.getElementById("time");
   const moves = document.getElementById("moves");
   const message = document.getElementById("message");
+  const notice = document.getElementById("notice");
   const announcer = document.getElementById("announcer");
-  let wasLow = false;
-  let lastCollected = 0;
-  let lastStatus = STATUS.PLAYING;
+  // What was last announced, to spot changes between frames.
+  let last = { levelIndex: -1, attempts: 0, collected: 0, low: false, status: null };
 
   function setText(element, text) {
     if (element.textContent !== text) element.textContent = text;
   }
 
   function update(game) {
-    setText(levelLabel, `Level ${game.level.id}: ${game.level.character}`);
     const collected = itemsCollected(game);
     const total = game.maze.items.length;
+    const low = game.timeLeft <= LOW_TIME_SECONDS;
+
+    setText(levelLabel, `Level ${game.level.id}: ${game.level.character}`);
     // An en space (\u2002), because emoji can be drawn wider than their text width.
     setText(items, `${game.level.itemIcon}\u2002${collected} / ${total}`);
-    if (collected > lastCollected) {
-      setText(announcer, `${game.level.item}: ${collected} of ${total} collected`);
-    }
-    lastCollected = collected;
-
     setText(time, formatTime(game.timeLeft));
     setText(moves, String(game.moves));
+    time.classList.toggle("low", low);
+    message.hidden = game.status !== STATUS.TIME_UP;
+    notice.hidden = game.status !== STATUS.PLAYING || game.doorNoticeLeft <= 0;
 
-    const isLow = game.timeLeft <= LOW_TIME_SECONDS;
-    time.classList.toggle("low", isLow);
-    if (isLow && !wasLow) setText(announcer, `${LOW_TIME_SECONDS} seconds left`);
-    wasLow = isLow;
+    announce(game, collected, total, low);
+  }
 
-    if (game.status !== lastStatus) {
-      const timeUp = game.status === STATUS.TIME_UP;
-      message.hidden = !timeUp;
-      setText(message, timeUp ? "Time's up!" : "");
-      setText(announcer, timeUp ? "Time's up! Restarting the level." : "Level restarted.");
-      lastStatus = game.status;
+  function announce(game, collected, total, low) {
+    const { status, levelIndex, attempts } = game;
+    if (status === STATUS.TIME_UP && last.status !== status) {
+      setText(announcer, "Time's up! Restarting the level.");
     }
+    if (status !== STATUS.PLAYING) {
+      last.status = status;
+      return;
+    }
+
+    if (levelIndex !== last.levelIndex) {
+      setText(announcer, `Level ${game.level.id}: ${game.level.character}`);
+    } else if (attempts !== last.attempts) {
+      setText(announcer, "Level restarted.");
+    } else if (collected > last.collected) {
+      const door = isDoorOpen(game) ? ". Door unlocked!" : "";
+      setText(announcer, `${game.level.item}: ${collected} of ${total} collected${door}`);
+    } else if (low && !last.low) {
+      setText(announcer, `${LOW_TIME_SECONDS} seconds left`);
+    }
+    last = { levelIndex, attempts, collected, low, status };
   }
 
   return { update };

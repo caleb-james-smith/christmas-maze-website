@@ -21,8 +21,14 @@
 
   <main id="stage" class="stage">
     <canvas id="maze" role="img" aria-label="Maze. Move with the arrow keys or W, A, S, D."></canvas>
-    <p id="message" class="message" aria-hidden="true" hidden></p>
+    <p id="message" class="message" aria-hidden="true" hidden>Time's up!</p>
+    <p id="notice" class="notice" aria-hidden="true" hidden>Door unlocked!</p>
     <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+    <section id="screen" class="screen" role="dialog" aria-labelledby="screen-title" aria-describedby="screen-text" hidden>
+      <h2 id="screen-title"></h2>
+      <div id="screen-text"></div>
+      <button id="screen-button" type="button"></button>
+    </section>
   </main>
 </body>
 </html>

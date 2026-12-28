@@ -19,7 +19,10 @@
   <script type="module">
     import { parseMaze, tileAt, isWall, validateMaze, TILE } from "../js/maze.js";
     import { LEVELS } from "../js/levels.js";
-    import { createGame, movePlayer, updateGame, itemsCollected, STATUS, MESSAGE_SECONDS } from "../js/game.js";
+    import {
+      createGame, startGame, continueGame, requestRestart, movePlayer, updateGame,
+      itemsCollected, isDoorOpen, STATUS, MESSAGE_SECONDS,
+    } from "../js/game.js";
     import { formatTime } from "../js/hud.js";
 
     const results = [];
@@ -88,23 +91,31 @@
     });
 
     const testLevel = { id: 1, character: "Test", timeLimit: 60, map: small };
+    function startTestGame(levels = [testLevel]) {
+      const g = createGame(levels);
+      startGame(g);
+      return g;
+    }
+    // Walk right: floor, item, door, tree.
+    const doorLevel = { id: 1, character: "Test", timeLimit: 60, map: ["#######", "#.S*DT#", "#######"] };
+    const go = (g, ...directions) => directions.map((d) => movePlayer(g, d));
 
     test("player starts on S and moves onto open tiles", () => {
-      const g = createGame(testLevel);
+      const g = startTestGame();
       assert(movePlayer(g, "down"), "move should succeed");
       assert(g.player.col === 1 && g.player.row === 2, "position");
       assert(g.moves === 1, "move counted");
     });
 
     test("walls block the player and don't count as moves", () => {
-      const g = createGame(testLevel);
+      const g = startTestGame();
       assert(!movePlayer(g, "up") && !movePlayer(g, "left"), "blocked");
       assert(g.player.col === 1 && g.player.row === 1, "position unchanged");
       assert(g.moves === 0, "no moves counted");
     });
 
     test("stepping on an item collects it once", () => {
-      const g = createGame(testLevel);
+      const g = startTestGame();
       assert(itemsCollected(g) === 0 && g.itemsLeft.length === 1, "nothing collected yet");
       movePlayer(g, "right");
       assert(itemsCollected(g) === 1 && g.itemsLeft.length === 0, "collected");
@@ -114,7 +125,7 @@
     });
 
     test("restarting the level brings the items back", () => {
-      const g = createGame(testLevel);
+      const g = startTestGame();
       movePlayer(g, "right");
       updateGame(g, 60);
       updateGame(g, MESSAGE_SECONDS);
@@ -122,7 +133,7 @@
     });
 
     test("time running out stops play, then restarts the level", () => {
-      const g = createGame(testLevel);
+      const g = startTestGame();
       movePlayer(g, "down");
       updateGame(g, 59);
       assert(g.status === STATUS.PLAYING && g.timeLeft === 1, "still playing at 1s");
@@ -133,6 +144,57 @@
       assert(g.status === STATUS.PLAYING, "playing again");
       assert(g.timeLeft === 60 && g.moves === 0, "timer and moves reset");
       assert(g.player.col === 1 && g.player.row === 1, "back at the start");
+    });
+
+    test("the title screen waits for Start", () => {
+      const g = createGame([testLevel]);
+      updateGame(g, 5);
+      assert(g.status === STATUS.TITLE && g.timeLeft === 60, "clock stopped");
+      assert(!movePlayer(g, "down"), "can't move");
+      startGame(g);
+      assert(g.status === STATUS.PLAYING, "playing");
+    });
+
+    test("the door blocks the player until every item is collected", () => {
+      const rows = ["#######", "#*SDT.#", "#######"];
+      const g = startTestGame([{ ...doorLevel, map: rows }]);
+      assert(!movePlayer(g, "right") && g.moves === 0, "locked door blocks");
+      movePlayer(g, "left");
+      assert(isDoorOpen(g) && g.doorNoticeLeft > 0, "door unlocks and says so");
+      assert(go(g, "right", "right").every(Boolean), "open door lets the player through");
+    });
+
+    test("reaching the tree completes the level and stops play", () => {
+      const g = startTestGame([doorLevel]);
+      go(g, "right", "right", "right");
+      assert(g.status === STATUS.LEVEL_COMPLETE, "complete");
+      updateGame(g, 100);
+      assert(g.status === STATUS.LEVEL_COMPLETE && g.timeLeft === 60, "clock stopped");
+      assert(!movePlayer(g, "left"), "can't move");
+    });
+
+    test("continues to the next level, then the win screen, then level 1 again", () => {
+      const g = startTestGame([doorLevel, { ...doorLevel, id: 2, timeLimit: 70 }]);
+      go(g, "right", "right", "right");
+      continueGame(g);
+      assert(g.level.id === 2 && g.status === STATUS.PLAYING, "level 2");
+      assert(g.timeLeft === 70 && g.moves === 0 && !isDoorOpen(g), "fresh level");
+      go(g, "right", "right", "right");
+      continueGame(g);
+      assert(g.status === STATUS.WON, "won");
+      startGame(g);
+      assert(g.level.id === 1 && g.status === STATUS.PLAYING, "play again");
+    });
+
+    test("restart resets the level, but only during play", () => {
+      const g = startTestGame([doorLevel]);
+      movePlayer(g, "right");
+      updateGame(g, 10);
+      requestRestart(g);
+      assert(g.moves === 0 && g.timeLeft === 60 && !isDoorOpen(g), "level reset");
+      go(g, "right", "right", "right");
+      requestRestart(g);
+      assert(g.status === STATUS.LEVEL_COMPLETE, "ignored after completing");
     });
 
     test("formats time as m:ss, rounding up", () => {

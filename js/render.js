@@ -1,7 +1,8 @@
 // Canvas drawing. See docs/SPEC.md §7.3–7.4.
-// Draws walls, floor, items and the player. The door, tree and enemies still look like floor.
+// Draws walls, floor, door, tree, items and the player. Enemies still look like floor.
 
 import { isWall } from "./maze.js";
+import { isDoorOpen } from "./game.js";
 
 const COLORS = {
   floor: "#13314f",
@@ -9,6 +10,8 @@ const COLORS = {
   wall: "#e8f1fa",
   wallShade: "#b9cde0",
   wallHighlight: "#ffffff",
+  door: "#8a4b22",
+  doorFrame: "#f2c14e",
 };
 
 /**
@@ -43,7 +46,8 @@ export function createRenderer(canvas, container) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw({ maze, itemsLeft, player, level }) {
+  function draw(game) {
+    const { maze, itemsLeft, player, level } = game;
     const t = tileSize;
     for (let row = 0; row < maze.height; row++) {
       for (let col = 0; col < maze.width; col++) {
@@ -57,11 +61,28 @@ export function createRenderer(canvas, container) {
         }
       }
     }
+    for (const { col, row } of maze.doors) drawDoor(ctx, col, row, t, isDoorOpen(game));
+    if (maze.tree) drawIcon(ctx, "🎄", maze.tree.col, maze.tree.row, t);
     for (const { col, row } of itemsLeft) drawIcon(ctx, level.itemIcon, col, row, t);
     drawIcon(ctx, level.characterIcon, player.col, player.row, t);
   }
 
   return { resize, draw, get tileSize() { return tileSize; } };
+}
+
+// Locked: a solid door with a padlock. Open: only the frame posts, so the shape differs too.
+function drawDoor(ctx, col, row, t, open) {
+  const x = col * t;
+  const y = row * t;
+  const post = Math.max(2, Math.round(t / 10));
+  if (!open) {
+    ctx.fillStyle = COLORS.door;
+    ctx.fillRect(x, y, t, t);
+    drawIcon(ctx, "🔒", col, row, t);
+  }
+  ctx.fillStyle = COLORS.doorFrame;
+  ctx.fillRect(x, y, post, t);
+  ctx.fillRect(x + t - post, y, post, t);
 }
 
 // An emoji centred in its tile.

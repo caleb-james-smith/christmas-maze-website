@@ -22,7 +22,8 @@ have been collected.
 3. **Play:** the player moves through the maze and collects items while avoiding enemies.
 4. **Door unlocks:** when the last item is collected, the door opens and a "Door unlocked!" message appears.
 5. **Reach the tree:** stepping onto the Christmas tree completes the level.
-6. **Level complete screen:** shows stats (time remaining, moves, lives left) and a Next Level button.
+6. **Level complete screen:** shows stats (time remaining, moves, lives left) and a Next Level button
+   (Finish on the last level).
 7. After the final level, a **win screen** congratulates the player and offers Play Again.
 8. **Setbacks:** being caught by an enemy costs a life and restarts the level. Running out of time
    restarts the level without costing a life. With no lives left, the **Game Over** screen appears and

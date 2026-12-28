@@ -1,0 +1,63 @@
+// Full-screen panels: title, level complete and win. See docs/SPEC.md §7.2.
+
+import { STATUS, startGame, continueGame, isLastLevel } from "./game.js";
+import { formatTime } from "./hud.js";
+
+// What each screen shows. `action` runs when its button is pressed.
+const SCREENS = {
+  [STATUS.TITLE]: () => ({
+    title: "Christmas Maze",
+    lines: [
+      "Collect every item to unlock the door, then reach the Christmas tree before time runs out.",
+      "Move with the arrow keys or W, A, S, D. Press R to restart the level.",
+    ],
+    button: "Start",
+    action: startGame,
+  }),
+  [STATUS.LEVEL_COMPLETE]: (game) => ({
+    title: `Level ${game.level.id} complete!`,
+    lines: [`Time remaining: ${formatTime(game.timeLeft)}`, `Moves: ${game.moves}`],
+    button: isLastLevel(game) ? "Finish" : "Next Level",
+    action: continueGame,
+  }),
+  [STATUS.WON]: () => ({
+    title: "You win!",
+    lines: ["You reached every Christmas tree. Merry Christmas!"],
+    button: "Play Again",
+    action: startGame,
+  }),
+};
+
+export function createScreens(game) {
+  const screen = document.getElementById("screen");
+  const title = document.getElementById("screen-title");
+  const text = document.getElementById("screen-text");
+  const button = document.getElementById("screen-button");
+  let shown = null;
+  let action = null;
+
+  button.addEventListener("click", () => action?.(game));
+
+  /** Shows the panel for the game's current status, or hides it during play. */
+  function update() {
+    if (game.status === shown) return;
+    shown = game.status;
+    const content = SCREENS[shown]?.(game);
+    screen.hidden = !content;
+    action = content?.action ?? null;
+    if (!content) return;
+
+    title.textContent = content.title;
+    text.replaceChildren(
+      ...content.lines.map((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        return p;
+      })
+    );
+    button.textContent = content.button;
+    button.focus(); // so Enter or Space continues
+  }
+
+  return { update };
+}
