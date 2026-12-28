@@ -21,17 +21,28 @@ export function createGame(level) {
 export function restartLevel(game) {
   game.maze = parseMaze(game.level.map);
   game.player = createPlayer(game.maze.start);
+  game.itemsLeft = [...game.maze.items];
   game.moves = 0;
   game.timeLeft = game.level.timeLimit;
   game.status = STATUS.PLAYING;
   game.messageLeft = 0;
 }
 
-/** Moves the player if the level is in play. Only successful moves are counted. */
+/** How many items the player has picked up so far. */
+export function itemsCollected(game) {
+  return game.maze.items.length - game.itemsLeft.length;
+}
+
+/**
+ * Moves the player if the level is in play, picking up any item on the new tile.
+ * Only successful moves are counted.
+ */
 export function movePlayer(game, direction) {
   if (game.status !== STATUS.PLAYING) return false;
   if (!tryMove(game.player, game.maze, direction)) return false;
   game.moves += 1;
+  const { col, row } = game.player;
+  game.itemsLeft = game.itemsLeft.filter((item) => item.col !== col || item.row !== row);
   return true;
 }
 

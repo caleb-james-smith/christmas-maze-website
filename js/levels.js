@@ -11,6 +11,7 @@ export const LEVELS = [
     character: "Mouse",
     characterIcon: "🐭",
     item: "Cheese",
+    itemIcon: "🧀",
     enemy: "Cat",
     timeLimit: 60, // seconds: 60 + 10 × (level − 1)
     enemySpeed: 2, // tiles per second (placeholder value)

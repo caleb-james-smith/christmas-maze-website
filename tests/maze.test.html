@@ -19,7 +19,7 @@
   <script type="module">
     import { parseMaze, tileAt, isWall, validateMaze, TILE } from "../js/maze.js";
     import { LEVELS } from "../js/levels.js";
-    import { createGame, movePlayer, updateGame, STATUS, MESSAGE_SECONDS } from "../js/game.js";
+    import { createGame, movePlayer, updateGame, itemsCollected, STATUS, MESSAGE_SECONDS } from "../js/game.js";
     import { formatTime } from "../js/hud.js";
 
     const results = [];
@@ -101,6 +101,24 @@
       assert(!movePlayer(g, "up") && !movePlayer(g, "left"), "blocked");
       assert(g.player.col === 1 && g.player.row === 1, "position unchanged");
       assert(g.moves === 0, "no moves counted");
+    });
+
+    test("stepping on an item collects it once", () => {
+      const g = createGame(testLevel);
+      assert(itemsCollected(g) === 0 && g.itemsLeft.length === 1, "nothing collected yet");
+      movePlayer(g, "right");
+      assert(itemsCollected(g) === 1 && g.itemsLeft.length === 0, "collected");
+      movePlayer(g, "left");
+      movePlayer(g, "right");
+      assert(itemsCollected(g) === 1, "not counted twice");
+    });
+
+    test("restarting the level brings the items back", () => {
+      const g = createGame(testLevel);
+      movePlayer(g, "right");
+      updateGame(g, 60);
+      updateGame(g, MESSAGE_SECONDS);
+      assert(itemsCollected(g) === 0 && g.itemsLeft.length === 1, "items reset");
     });
 
     test("time running out stops play, then restarts the level", () => {

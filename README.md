@@ -5,7 +5,7 @@ Guide a Christmas character through each maze, collect every item to unlock the 
 Christmas tree, while avoiding the enemies along the way.
 
 ## Status
-In development: Phase 2 of 6 is done (you can move through the level 1 maze against the clock). See the docs:
+In development: Phase 3 of 6 is done (you can move through the level 1 maze and collect items against the clock). See the docs:
 - [docs/SPEC.md](docs/SPEC.md): game specification
 - [docs/PLAN.md](docs/PLAN.md): build plan and phases
 

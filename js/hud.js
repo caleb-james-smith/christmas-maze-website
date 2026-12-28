@@ -1,6 +1,6 @@
 // HUD and screen-reader announcements. See docs/SPEC.md §7.1 and §7.5.
 
-import { STATUS } from "./game.js";
+import { STATUS, itemsCollected } from "./game.js";
 
 const LOW_TIME_SECONDS = 10;
 
@@ -12,11 +12,13 @@ export function formatTime(seconds) {
 
 export function createHud() {
   const levelLabel = document.getElementById("level-label");
+  const items = document.getElementById("items");
   const time = document.getElementById("time");
   const moves = document.getElementById("moves");
   const message = document.getElementById("message");
   const announcer = document.getElementById("announcer");
   let wasLow = false;
+  let lastCollected = 0;
   let lastStatus = STATUS.PLAYING;
 
   function setText(element, text) {
@@ -25,6 +27,15 @@ export function createHud() {
 
   function update(game) {
     setText(levelLabel, `Level ${game.level.id}: ${game.level.character}`);
+    const collected = itemsCollected(game);
+    const total = game.maze.items.length;
+    // An en space (\u2002), because emoji can be drawn wider than their text width.
+    setText(items, `${game.level.itemIcon}\u2002${collected} / ${total}`);
+    if (collected > lastCollected) {
+      setText(announcer, `${game.level.item}: ${collected} of ${total} collected`);
+    }
+    lastCollected = collected;
+
     setText(time, formatTime(game.timeLeft));
     setText(moves, String(game.moves));
 

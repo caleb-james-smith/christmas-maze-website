@@ -57,9 +57,9 @@ christmas-maze-website/
 - [x] Move counter and countdown timer in the HUD (60s for level 1, +10s for each level after)
 - [x] Time running out restarts the level and resets the timer (no life lost)
 
-### Phase 3 — Items
-- [ ] Draw items, and collect one when the player steps on it
-- [ ] Show collected out of total in the HUD, announced through `aria-live`
+### Phase 3 — Items ✅
+- [x] Draw items, and collect one when the player steps on it
+- [x] Show collected out of total in the HUD, announced through `aria-live`
 
 ### Phase 4 — Locked door and Christmas tree
 - [ ] The door blocks movement while items remain

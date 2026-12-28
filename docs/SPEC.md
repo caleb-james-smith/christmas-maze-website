@@ -137,6 +137,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   character: "Mouse",
   characterIcon: "🐭", // emoji drawn for the player
   item: "Cheese",
+  itemIcon: "🧀", // emoji drawn for each item
   enemy: "Cat",
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second (placeholder value)
