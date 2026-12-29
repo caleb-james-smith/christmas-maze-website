@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Maze</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+  <header class="top-bar">
+    <h1 class="title">Christmas Maze</h1>
+    <p id="level-label" class="level-label"></p>
+    <dl class="hud">
+      <div><dt>Items</dt><dd id="items"></dd></div>
+      <div><dt>Lives</dt><dd id="lives"></dd></div>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Moves</dt><dd id="moves"></dd></div>
+    </dl>
+  </header>
+
+  <main id="stage" class="stage">
+    <canvas id="maze" role="img" aria-label="Maze. Move with the arrow keys or W, A, S, D."></canvas>
+    <p id="message" class="message" aria-hidden="true" hidden></p>
+    <p id="notice" class="notice" aria-hidden="true" hidden>Door unlocked!</p>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+    <section id="screen" class="screen" role="dialog" aria-labelledby="screen-title" aria-describedby="screen-text" hidden>
+      <h2 id="screen-title"></h2>
+      <div id="screen-text"></div>
+      <button id="screen-button" type="button"></button>
+    </section>
+  </main>
+
+  <!-- Shown only on touch devices: see css/style.css. -->
+  <div id="touch-controls" class="touch-controls">
+    <button id="pause-button" type="button">Pause</button>
+    <div id="d-pad" class="d-pad" role="group" aria-label="Move">
+      <button type="button" data-direction="up" aria-label="Up"></button>
+      <button type="button" data-direction="left" aria-label="Left"></button>
+      <button type="button" data-direction="right" aria-label="Right"></button>
+      <button type="button" data-direction="down" aria-label="Down"></button>
+    </div>
+    <button id="restart-button" type="button">Restart</button>
+  </div>
+</body>
+</html>
