@@ -52,7 +52,7 @@ have been collected.
 - **Count and speed are set per level.** The number of enemies comes from the `E` tiles in the map, and
   `enemySpeed` in the level data sets how many tiles per second they move. Later levels generally have
   more and faster enemies.
-- **Heart (levels 8 and 12):** Heart is the enemy in both Mr. Potter's level (8) and The Grinch's
+- **Hearts (levels 8 and 12):** Hearts are the enemy in both Mr. Potter's level (8) and The Grinch's
   level (12). Level 12 has **more hearts** than level 8, and they **move faster**.
 - Each `E` tile has one path in `enemyPaths`, paired in reading order (top to bottom, left to right).
   The enemy starts on its `E` tile and turns back at each end of the path.
@@ -91,20 +91,20 @@ Each row is one level. The character, item, and enemy in a row are all used toge
 
 | Level | Character         | Item              | Enemy         |
 |------:|-------------------|-------------------|---------------|
-| 1    | Mouse              | Cheese            | Cat           |
-| 2    | Charlie Brown      | Ornament          | Football      |
-| 3    | Linus              | Blanket           | Girl          |
-| 4    | Frosty the Snowman | Snowflake         | Sun           |
-| 5    | Rudolph            | Candy cane        | Yeti          |
-| 6    | Buddy the Elf      | Bottle of syrup   | Taxi          |
-| 7    | George Bailey      | Train             | Dollar sign   |
-| 8    | Mr. Potter         | Dollar bill       | Heart         |
-| 9    | Tiny Tim           | Orange            | Dog           |
-| 10   | Ebenezer Scrooge   | Coin              | Ghost         |
-| 11   | Cindy-Lou Who      | Chocolate         | Vegetable     |
-| 12   | The Grinch         | Present           | Heart         |
-| 13   | Mrs. Claus         | Milk              | Wolf          |
-| 14   | Santa Claus        | Cookie            | Dragon        |
+| 1    | Mouse              | Cheese            | Cats          |
+| 2    | Charlie Brown      | Ornaments         | Footballs     |
+| 3    | Linus              | Blankets          | Girls         |
+| 4    | Frosty the Snowman | Snowflakes        | Suns          |
+| 5    | Rudolph            | Candy canes       | Yetis         |
+| 6    | Buddy the Elf      | Bottles of syrup  | Taxis         |
+| 7    | George Bailey      | Trains            | Dollar signs  |
+| 8    | Mr. Potter         | Dollar bills      | Hearts        |
+| 9    | Tiny Tim           | Oranges           | Dogs          |
+| 10   | Ebenezer Scrooge   | Coins             | Ghosts        |
+| 11   | Cindy-Lou Who      | Chocolates        | Vegetables    |
+| 12   | The Grinch         | Presents          | Hearts        |
+| 13   | Mrs. Claus         | Milk              | Wolves        |
+| 14   | Santa Claus        | Cookies           | Dragons       |
 
 Levels should get harder as they go, with larger mazes, more items, and more or faster enemies.
 
@@ -142,7 +142,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   characterIcon: "🐭", // emoji drawn for the player
   item: "Cheese",
   itemIcon: "🧀", // emoji drawn for each item
-  enemy: "Cat",
+  enemy: "Cats",
   enemyIcon: "🐱", // emoji drawn for each enemy
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second

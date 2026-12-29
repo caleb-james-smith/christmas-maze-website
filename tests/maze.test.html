@@ -330,7 +330,7 @@
 
     test("level 12 has more and faster hearts than level 8", () => {
       const [l8, l12] = [LEVELS[7], LEVELS[11]];
-      assert(l8.enemy === "Heart" && l12.enemy === "Heart", "both hearts");
+      assert(l8.enemy === "Hearts" && l12.enemy === "Hearts", "both hearts");
       assert(l12.enemyPaths.length > l8.enemyPaths.length, "more");
       assert(l12.enemySpeed > l8.enemySpeed, "faster");
     });
