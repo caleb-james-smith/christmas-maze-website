@@ -115,6 +115,8 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
 | Arrow keys / W A S D     | Move                      |
 | P or Esc                 | Pause / resume            |
 | R                        | Restart level             |
+| M                        | Mute / unmute all sound   |
+| Speaker button           | Open the sound panel      |
 | On-screen D-pad (mobile) | Move                      |
 | Swipe (mobile)           | Move one tile per swipe   |
 | On-screen buttons (mobile) | Pause, restart level    |
@@ -195,9 +197,25 @@ before a level restarts. The timer is paused while any overlay or screen is show
 - Item counts and status messages are announced through an `aria-live` region.
 - Information is never shown by color alone. The locked and unlocked door use different shapes or icons.
 
+### 7.6 Audio
+- All sound is made in code with the browser's Web Audio API. There are no audio files or libraries.
+- **Sound effects:** item collected, door unlocked, caught, time's up, level complete, game over, win,
+  and button press, plus a tick for each of the last 10 seconds. Steps make no sound.
+- **Music:** looping 8-bit chiptune arrangements of traditional, public-domain Christmas songs, both
+  hymns and secular. Songs are stored as note data, separate from the instrument sounds.
+- **Songs:** Jingle Bells on the title screen, Silent Night on the win screen, and Deck the Halls, Joy to
+  the World, and God Rest Ye Merry Gentlemen taking turns in the levels. Music softens while paused and
+  carries on through a level restart.
+- **Sound panel:** the speaker button opens separate Music and Sound effects volume sliders and a
+  Mute all button. Opening it pauses a level in progress, which stays paused until the player resumes.
+- Muting keeps both slider positions. By default sound is on, with music and effects both at 50%.
+- The volumes and mute are saved in `localStorage`.
+- Browsers block sound until the first key press, click, or tap, so nothing plays before then.
+- Sound stops while the tab is hidden. The game never relies on sound to give information.
+
 ## 8. Out of Scope for v1 (Later Ideas)
 
-- Sound effects and music
+- More songs, and music styles other than chiptune
 - Saving progress (localStorage)
 - Procedurally generated mazes
 - Scoring and leaderboards

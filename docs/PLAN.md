@@ -33,7 +33,12 @@ christmas-maze-website/
 │   ├── input.js        # Keyboard, and repeating held moves
 │   ├── touch.js        # D-pad, swipes, pause and restart buttons
 │   ├── screens.js      # Title, intro, pause, level complete, game over, and win screens
-│   └── hud.js          # HUD and aria-live updates
+│   ├── hud.js          # HUD and aria-live updates
+│   ├── audio.js        # Web Audio setup, volumes, mute
+│   ├── sfx.js          # Sound effects and the events that play them
+│   ├── sound-panel.js  # Volume sliders and Mute all
+│   ├── music.js        # Music sequencer (planned)
+│   └── songs.js        # Song note data (planned)
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
 └── docs/
@@ -84,6 +89,13 @@ christmas-maze-website/
 - [x] Level intro screen showing the character, item, and enemy
 - [x] Falling snow (respecting reduced motion), twinkling tree, pause
 - [x] Mobile D-pad and swipe controls
+
+### Phase 7 — Audio
+- [x] Audio setup, with separate music and effects volumes, Mute all, and saved settings
+- [x] Sound effects
+- [ ] Music sequencer, with one song to settle the sound
+- [ ] The other songs, assigned to the title, levels, and win screen
+- [ ] Listening checks in Chrome, Firefox, Safari, and on a phone
 
 ## Testing
 
