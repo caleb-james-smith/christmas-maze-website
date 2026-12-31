@@ -1,14 +1,11 @@
 // Sound effects: what each one sounds like, and which game events set them off. See docs/SPEC.md §7.6.
 
 import { STATUS, itemsCollected, isDoorOpen } from "./game.js";
+import { playTone } from "./synth.js";
 
 const TICK_SECONDS = 10; // a tick for each of the last seconds, as the HUD timer turns red
-const ATTACK_SECONDS = 0.005;
-const SILENCE = 0.0001; // exponential fades can't reach zero
 
-// Each effect is a list of tones. Times are in seconds and pitches in Hz.
-//   wave: "square", "triangle", "sawtooth" or "noise"    at: when it starts
-//   slideTo: pitch to glide to by the end (optional)      gain: loudness, 0 to 1
+// Each effect is a list of tones, as described in js/synth.js, plus `at`: when each starts, in seconds.
 export const EFFECTS = {
   button: [{ wave: "triangle", pitch: 440, at: 0, length: 0.08, gain: 0.25 }],
   tick: [{ wave: "triangle", pitch: 660, at: 0, length: 0.06, gain: 0.25 }],
@@ -78,38 +75,7 @@ export function effectsFor(before, now) {
 
 /** Schedules one effect on an audio context, starting now. */
 export function playEffect(context, output, name) {
-  for (const tone of EFFECTS[name]) {
-    const start = context.currentTime + tone.at;
-    const end = start + tone.length;
-
-    const envelope = context.createGain();
-    envelope.gain.setValueAtTime(SILENCE, start);
-    envelope.gain.exponentialRampToValueAtTime(tone.gain, start + ATTACK_SECONDS);
-    envelope.gain.exponentialRampToValueAtTime(SILENCE, end);
-    envelope.connect(output);
-
-    const source = tone.wave === "noise" ? createNoise(context, tone.length) : createTone(context, tone, start, end);
-    source.connect(envelope);
-    source.start(start);
-    source.stop(end);
-  }
-}
-
-function createTone(context, { wave, pitch, slideTo }, start, end) {
-  const oscillator = context.createOscillator();
-  oscillator.type = wave;
-  oscillator.frequency.setValueAtTime(pitch, start);
-  if (slideTo) oscillator.frequency.exponentialRampToValueAtTime(slideTo, end);
-  return oscillator;
-}
-
-function createNoise(context, seconds) {
-  const buffer = context.createBuffer(1, Math.ceil(seconds * context.sampleRate), context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-  const source = context.createBufferSource();
-  source.buffer = buffer;
-  return source;
+  for (const tone of EFFECTS[name]) playTone(context, output, tone, context.currentTime + tone.at);
 }
 
 /** Plays the effects for the game's events and for button presses. */

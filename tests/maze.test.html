@@ -28,6 +28,8 @@
     import { formatTime } from "../js/hud.js";
     import { parseSettings, DEFAULT_SETTINGS } from "../js/audio.js";
     import { EFFECTS, effectsFor, soundState } from "../js/sfx.js";
+    import { SONGS, arrange, pitchOf, validateSong } from "../js/songs.js";
+    import { songFor } from "../js/music.js";
 
     const results = [];
     function test(name, fn) {
@@ -360,6 +362,43 @@
         last = now;
       }
       assert(heard.join() === [...Array(10).fill("tick"), "timeUp"].join(), heard.join());
+    });
+
+    test("note names become pitches", () => {
+      const near = (name, hz) => Math.abs(pitchOf(name) - hz) < 0.01;
+      assert(near("A4", 440) && near("C4", 261.63) && near("Bb3", 233.08) && near("C#5", 554.37), "pitches");
+      assert(pitchOf("H4") === null && pitchOf("K") === null, "not notes");
+    });
+
+    test("songs are lined up in playing order, leaving out rests", () => {
+      const { length, notes } = arrange({ voices: { melody: ["C4:1.5 D4:.5 | - E4"], drums: ["K:2 | S:2"] } });
+      assert(length === 4, `length ${length}`);
+      const order = notes.map((n) => `${n.name}@${n.at}`).join(" ");
+      assert(order === "C4@0 K@0 D4@1.5 S@2 E4@3", order);
+    });
+
+    test("song validation catches mistakes", () => {
+      const problems = (voices) => validateSong({ beatsPerBar: 2, voices }).length;
+      assert(problems({ melody: ["C4 D4 | E4:2"], drums: ["K S | K S"] }) === 0, "good song");
+      assert(problems({ melody: ["C4 D4 E4"] }) === 1, "long bar");
+      assert(problems({ melody: ["C4 X4"] }) === 1, "unknown note");
+      assert(problems({ melody: ["C4 D4"], bass: ["C2:2 | C2:2"] }) === 1, "voices of different lengths");
+    });
+
+    for (const song of Object.values(SONGS)) {
+      test(`song "${song.title}" has no mistakes`, () => {
+        const problems = validateSong(song);
+        assert(problems.length === 0, problems.join(" "));
+      });
+    }
+
+    test("every status has a real song or none", () => {
+      for (const status of Object.values(STATUS)) {
+        for (const level of LEVELS) {
+          const name = songFor({ status, level });
+          assert(name === null || name in SONGS, `${status}, level ${level.id}`);
+        }
+      }
     });
 
     test("there are 14 levels, each with 10 more seconds than the last", () => {

@@ -12,6 +12,7 @@ import { createHud } from "./hud.js";
 import { createScreens } from "./screens.js";
 import { createAudio } from "./audio.js";
 import { createSfx } from "./sfx.js";
+import { createMusic } from "./music.js";
 import { createSoundPanel } from "./sound-panel.js";
 
 // Browsers stop animation frames in hidden tabs. Capping the step means the
@@ -29,6 +30,7 @@ const hud = createHud();
 const screens = createScreens(game);
 const audio = createAudio();
 const sfx = createSfx(audio, game);
+const music = createMusic(audio, game);
 const soundPanel = createSoundPanel({
   audio,
   sfx,
@@ -85,6 +87,7 @@ function frame(now) {
   hud.update(game);
   screens.update();
   sfx.update();
+  music.update({ fullVolume: soundPanel.isOpen() });
   snow.update(seconds, reducedMotion.matches);
   drawMaze();
   requestAnimationFrame(frame);

@@ -37,8 +37,9 @@ christmas-maze-website/
 │   ├── audio.js        # Web Audio setup, volumes, mute
 │   ├── sfx.js          # Sound effects and the events that play them
 │   ├── sound-panel.js  # Volume sliders and Mute all
-│   ├── music.js        # Music sequencer (planned)
-│   └── songs.js        # Song note data (planned)
+│   ├── music.js        # Chooses the song and plays it
+│   ├── songs.js        # Song note data, and checking it
+│   └── synth.js        # Single tones, shared by music and effects
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
 └── docs/
@@ -93,8 +94,8 @@ christmas-maze-website/
 ### Phase 7 — Audio
 - [x] Audio setup, with separate music and effects volumes, Mute all, and saved settings
 - [x] Sound effects
-- [ ] Music sequencer, with one song to settle the sound
-- [ ] The other songs, assigned to the title, levels, and win screen
+- [x] Music sequencer, with one song (Deck the Halls) to settle the sound
+- [x] The other songs, assigned to the title, levels, and win screen
 - [ ] Listening checks in Chrome, Firefox, Safari, and on a phone
 
 ## Testing

@@ -148,6 +148,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   enemyIcon: "🐱", // emoji drawn for each enemy
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second
+  song: "deckTheHalls", // an entry in js/songs.js
   map: [
     "###########",
     "#S..*#...*#",
@@ -204,8 +205,9 @@ before a level restarts. The timer is paused while any overlay or screen is show
 - **Music:** looping 8-bit chiptune arrangements of traditional, public-domain Christmas songs, both
   hymns and secular. Songs are stored as note data, separate from the instrument sounds.
 - **Songs:** Jingle Bells on the title screen, Silent Night on the win screen, and Deck the Halls, Joy to
-  the World, and God Rest Ye Merry Gentlemen taking turns in the levels. Music softens while paused and
-  carries on through a level restart.
+  the World, and God Rest Ye Merry Gentlemen taking turns in the levels. Each
+  level's song starts at its intro. Music softens while paused and after being caught or running out of
+  time, and carries on through a level restart. It stops for the level complete and game over jingles.
 - **Sound panel:** the speaker button opens separate Music and Sound effects volume sliders and a
   Mute all button. Opening it pauses a level in progress, which stays paused until the player resumes.
 - Muting keeps both slider positions. By default sound is on, with music and effects both at 50%.

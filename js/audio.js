@@ -115,5 +115,10 @@ export function createAudio() {
     }).catch(() => {});
   }
 
-  return { settings, setVolume, toggleMute, withBus };
+  /** The audio context and the named bus, or null unless sound is playing right now. */
+  function runningBus(name) {
+    return context?.state === "running" ? { context, output: buses[name] } : null;
+  }
+
+  return { settings, setVolume, toggleMute, withBus, runningBus };
 }
