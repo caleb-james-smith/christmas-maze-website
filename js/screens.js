@@ -13,7 +13,7 @@ const SCREENS = {
       "Watch out for enemies: getting caught costs a life.",
       isTouchDevice()
         ? "Move with the arrow pad, or swipe on the maze."
-        : "Move with the arrow keys or W, A, S, D. Press P to pause or R to restart the level.",
+        : "Move with the arrow keys or W, A, S, D. Press P to pause, R to restart the level or M to mute.",
     ],
     button: "Start",
     action: startGame,

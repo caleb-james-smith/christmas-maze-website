@@ -10,6 +10,10 @@ import { createInput } from "./input.js";
 import { connectTouchControls } from "./touch.js";
 import { createHud } from "./hud.js";
 import { createScreens } from "./screens.js";
+import { createAudio } from "./audio.js";
+import { createSfx } from "./sfx.js";
+import { createMusic } from "./music.js";
+import { createSoundPanel } from "./sound-panel.js";
 
 // Browsers stop animation frames in hidden tabs. Capping the step means the
 // clock pauses while the player is away instead of jumping on return.
@@ -24,10 +28,21 @@ const renderer = createRenderer(canvas, stage);
 const snow = createSnow(document.getElementById("snow"));
 const hud = createHud();
 const screens = createScreens(game);
+const audio = createAudio();
+const sfx = createSfx(audio, game);
+const music = createMusic(audio, game);
+const soundPanel = createSoundPanel({
+  audio,
+  sfx,
+  onOpen: () => {
+    if (game.status === STATUS.PLAYING) togglePause(game);
+  },
+});
 const actions = {
   onMove: (direction) => movePlayer(game, direction),
   onRestart: () => requestRestart(game),
   onPause: () => togglePause(game),
+  onMute: soundPanel.toggleMute,
 };
 const input = createInput(actions);
 connectTouchControls({ input, ...actions });
@@ -59,7 +74,8 @@ function frame(now) {
   lastTime = now;
 
   input.update(seconds);
-  updateGame(game, seconds);
+  // Also holds a "Caught!" or "Time's up!" message, so the level can't restart behind the panel.
+  if (!soundPanel.isOpen()) updateGame(game, seconds);
   // Drop held keys so the player doesn't run off as soon as play resumes.
   if (game.status !== STATUS.PLAYING) input.clear();
 
@@ -70,6 +86,8 @@ function frame(now) {
   }
   hud.update(game);
   screens.update();
+  sfx.update();
+  music.update({ fullVolume: soundPanel.isOpen() });
   snow.update(seconds, reducedMotion.matches);
   drawMaze();
   requestAnimationFrame(frame);

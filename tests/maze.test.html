@@ -26,6 +26,10 @@
     import { validateEnemies } from "../js/enemies.js";
     import { directionOf } from "../js/touch.js";
     import { formatTime } from "../js/hud.js";
+    import { parseSettings, DEFAULT_SETTINGS } from "../js/audio.js";
+    import { EFFECTS, effectsFor, soundState } from "../js/sfx.js";
+    import { SONGS, arrange, pitchOf, validateSong } from "../js/songs.js";
+    import { songFor } from "../js/music.js";
 
     const results = [];
     function test(name, fn) {
@@ -320,6 +324,83 @@
       assert(formatTime(9.5) === "0:10" && formatTime(0) === "0:00", "seconds");
     });
 
+    test("saved sound settings are restored, and bad ones ignored", () => {
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const saved = { music: 0, effects: 1, muted: true };
+      assert(same(parseSettings(JSON.stringify(saved)), saved), "restored");
+      for (const bad of [null, "", "{oops", "5", '{"music":"loud","effects":null,"muted":"yes"}']) {
+        assert(same(parseSettings(bad), DEFAULT_SETTINGS), `defaults for ${bad}`);
+      }
+      assert(parseSettings('{"music":7}').music === 1, "clamped");
+    });
+
+    test("game events play the right sound effects", () => {
+      const base = { status: STATUS.PLAYING, attempts: 1, collected: 0, doorOpen: false, secondsLeft: 30 };
+      const heard = (changes, from = {}) => effectsFor({ ...base, ...from }, { ...base, ...changes }).join();
+      assert(heard({}) === "", "nothing happened");
+      assert(heard({ collected: 1 }) === "item", "item");
+      assert(heard({ collected: 2, doorOpen: true }) === "doorUnlocked", "last item");
+      assert(heard({ secondsLeft: 29 }) === "", "no tick early on");
+      assert(heard({ secondsLeft: 10 }, { secondsLeft: 11 }) === "tick", "tick at 10");
+      assert(heard({ secondsLeft: 60, attempts: 2 }, { secondsLeft: 5, collected: 1 }) === "", "restart");
+      assert(heard({ status: STATUS.PAUSED }) === "", "pause");
+      for (const status of ["CAUGHT", "TIME_UP", "LEVEL_COMPLETE", "GAME_OVER", "WON"]) {
+        assert(heard({ status: STATUS[status] }) in EFFECTS, status);
+      }
+    });
+
+    test("the last 10 seconds tick once each, then time's up", () => {
+      const g = createGame([{ ...LEVELS[0], enemyPaths: [], map: LEVELS[0].map.map((r) => r.replace("E", ".")) }]);
+      startGame(g);
+      beginLevel(g);
+      let last = soundState(g);
+      const heard = [];
+      while (g.status === STATUS.PLAYING) {
+        updateGame(g, 0.1);
+        const now = soundState(g);
+        heard.push(...effectsFor(last, now));
+        last = now;
+      }
+      assert(heard.join() === [...Array(10).fill("tick"), "timeUp"].join(), heard.join());
+    });
+
+    test("note names become pitches", () => {
+      const near = (name, hz) => Math.abs(pitchOf(name) - hz) < 0.01;
+      assert(near("A4", 440) && near("C4", 261.63) && near("Bb3", 233.08) && near("C#5", 554.37), "pitches");
+      assert(pitchOf("H4") === null && pitchOf("K") === null, "not notes");
+    });
+
+    test("songs are lined up in playing order, leaving out rests", () => {
+      const { length, notes } = arrange({ voices: { melody: ["C4:1.5 D4:.5 | - E4"], drums: ["K:2 | S:2"] } });
+      assert(length === 4, `length ${length}`);
+      const order = notes.map((n) => `${n.name}@${n.at}`).join(" ");
+      assert(order === "C4@0 K@0 D4@1.5 S@2 E4@3", order);
+    });
+
+    test("song validation catches mistakes", () => {
+      const problems = (voices) => validateSong({ beatsPerBar: 2, voices }).length;
+      assert(problems({ melody: ["C4 D4 | E4:2"], drums: ["K S | K S"] }) === 0, "good song");
+      assert(problems({ melody: ["C4 D4 E4"] }) === 1, "long bar");
+      assert(problems({ melody: ["C4 X4"] }) === 1, "unknown note");
+      assert(problems({ melody: ["C4 D4"], bass: ["C2:2 | C2:2"] }) === 1, "voices of different lengths");
+    });
+
+    for (const song of Object.values(SONGS)) {
+      test(`song "${song.title}" has no mistakes`, () => {
+        const problems = validateSong(song);
+        assert(problems.length === 0, problems.join(" "));
+      });
+    }
+
+    test("every status has a real song or none", () => {
+      for (const status of Object.values(STATUS)) {
+        for (const level of LEVELS) {
+          const name = songFor({ status, level });
+          assert(name === null || name in SONGS, `${status}, level ${level.id}`);
+        }
+      }
+    });
+
     test("there are 14 levels, each with 10 more seconds than the last", () => {
       assert(LEVELS.length === 14, `${LEVELS.length} levels`);
       LEVELS.forEach((level, i) => {
@@ -328,11 +409,11 @@
       });
     });
 
-    test("level 12 has more and faster hearts than level 8", () => {
-      const [l8, l12] = [LEVELS[7], LEVELS[11]];
-      assert(l8.enemy === "Hearts" && l12.enemy === "Hearts", "both hearts");
-      assert(l12.enemyPaths.length > l8.enemyPaths.length, "more");
-      assert(l12.enemySpeed > l8.enemySpeed, "faster");
+    test("level 12 has more and faster hearts than level 7", () => {
+      const [l7, l12] = [LEVELS[6], LEVELS[11]];
+      assert(l7.enemy === "Hearts" && l12.enemy === "Hearts", "both hearts");
+      assert(l12.enemyPaths.length > l7.enemyPaths.length, "more");
+      assert(l12.enemySpeed > l7.enemySpeed, "faster");
     });
 
     LEVELS.forEach((level) => {

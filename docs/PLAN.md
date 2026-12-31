@@ -33,7 +33,13 @@ christmas-maze-website/
 │   ├── input.js        # Keyboard, and repeating held moves
 │   ├── touch.js        # D-pad, swipes, pause and restart buttons
 │   ├── screens.js      # Title, intro, pause, level complete, game over, and win screens
-│   └── hud.js          # HUD and aria-live updates
+│   ├── hud.js          # HUD and aria-live updates
+│   ├── audio.js        # Web Audio setup, volumes, mute
+│   ├── sfx.js          # Sound effects and the events that play them
+│   ├── sound-panel.js  # Volume sliders and Mute all
+│   ├── music.js        # Chooses the song and plays it
+│   ├── songs.js        # Song note data, and checking it
+│   └── synth.js        # Single tones, shared by music and effects
 ├── tests/
 │   └── maze.test.html  # Browser-run checks for maze logic and level validation
 └── docs/
@@ -79,11 +85,19 @@ christmas-maze-website/
 
 ### Phase 6 — All levels and polish ✅
 - [x] Build all 14 levels from the roster, getting harder as they go
-  (for example, level 12 has more and faster hearts than level 8)
+  (for example, level 12 has more and faster hearts than level 7)
 - [x] Level validation runs when each level loads (the tests already check every level)
 - [x] Level intro screen showing the character, item, and enemy
 - [x] Falling snow (respecting reduced motion), twinkling tree, pause
 - [x] Mobile D-pad and swipe controls
+
+### Phase 7 — Audio
+- [x] Audio setup, with separate music and effects volumes, Mute all, and saved settings
+- [x] Sound effects
+- [x] Music sequencer, with one song (Deck the Halls) to settle the sound
+- [x] The public-domain songs, assigned to the title, levels, and win screen
+- [x] Replace the roster songs that are still under copyright with public-domain ones
+- [ ] Listening checks in Chrome, Firefox, Safari, and on a phone
 
 ## Testing
 
