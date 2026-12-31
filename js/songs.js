@@ -168,6 +168,166 @@ const silent = {
   bass: bars(SILENT_BASS, SILENT_CHORDS),
 };
 
+// Drum bars with three beats.
+const WALTZ_BARS = { light: "K H H", full: "K H:.5 H:.5 S:.5 H:.5" };
+
+// O Tannenbaum (German, 1824 or earlier), in F, with three beats to a bar.
+// Like God Rest Ye, it and the next three songs start partway through a bar, after an opening bar.
+const TANNENBAUM_RIPPLES = {
+  F: "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5",
+  C7: "Bb3:.5 E4:.5 G4:.5 E4:.5 Bb3:.5 E4:.5",
+  "C7-F": "Bb3:.5 E4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "F-Bb": "A3:.5 F4:.5 Bb3:.5 D4:.5 F4:.5 D4:.5",
+  Gm: "Bb3:.5 D4:.5 G4:.5 D4:.5 Bb3:.5 D4:.5",
+};
+const TANNENBAUM_BASS = { F: "F2 C3 C3", C7: "C3 G2 G2", "C7-F": "C3 F2 F2", "F-Bb": "F2 Bb2 Bb2", Gm: "G2 D3 D3" };
+const TANNENBAUM_CHORDS = "F  F F C7 C7-F  F F C7 C7-F  F-Bb Gm C7 F  F F C7 C7-F";
+const tannenbaum = {
+  tune: `-:2 C4 | F4:.75 F4:.25 F4 G4 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4 E4 | G4 F4 C4 |
+    F4:.75 F4:.25 F4 G4 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4 E4 | G4 F4:1.5 C5:.5 |
+    C5:.75 A4:.25 D5:1.5 C5:.5 | C5:.75 Bb4:.25 Bb4:1.5 Bb4:.5 | Bb4:.75 G4:.25 C5:1.5 Bb4:.5 | Bb4:.75 A4:.25 A4 C4 |
+    F4:.75 F4:.25 F4 G4 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4 E4 | G4 F4 -`,
+  harmony: `-:2 A3 | C4:.75 C4:.25 C4 E4 | F4:.75 F4:.25 F4:1.5 F4:.5 | E4:.5 F4:.5 G4 C4 | E4 C4 A3 |
+    C4:.75 C4:.25 C4 E4 | F4:.75 F4:.25 F4:1.5 F4:.5 | E4:.5 F4:.5 G4 C4 | E4 C4:1.5 F4:.5 |
+    A4:.75 F4:.25 F4:1.5 F4:.5 | G4:.75 G4:.25 G4:1.5 G4:.5 | E4:.75 E4:.25 G4:1.5 G4:.5 | G4:.75 F4:.25 F4 A3 |
+    C4:.75 C4:.25 C4 E4 | F4:.75 F4:.25 F4:1.5 F4:.5 | E4:.5 F4:.5 G4 C4 | E4 C4 -`,
+  ripple: bars(TANNENBAUM_RIPPLES, TANNENBAUM_CHORDS),
+  bass: bars(TANNENBAUM_BASS, TANNENBAUM_CHORDS),
+  lightDrums: bars(WALTZ_BARS, "light  light light light light  light light light light  light light light light  light light light light"),
+  fullDrums: bars(WALTZ_BARS, "full  full full full full  full full full full  full full full full  full full full full"),
+};
+
+// Hark! The Herald Angels Sing (Felix Mendelssohn, 1840), in F.
+const HARK_RIPPLES = {
+  F: "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "F-C-F": "A3:.5 C4:.5 Bb3:.5 E4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  C: "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 C4:.5 E4:.5 C4:.5",
+  "C-G-C": "G3:.5 C4:.5 B3:.5 F4:.5 E4:.5 C4:.5 Bb3:.5 C4:.5",
+  "C-F-C": "Bb3:.5 E4:.5 A3:.5 C4:.5 A3:.5 C4:.5 Bb3:.5 E4:.5",
+  Bb: "Bb3:.5 D4:.5 F4:.5 D4:.5 Bb3:.5 D4:.5 F4:.5 D4:.5",
+  "Gm-D-Gm": "Bb3:.5 D4:.5 A3:.5 F#4:.5 Bb3:.5 D4:.5 G4:.5 D4:.5",
+  "C-F": "Bb3:.5 E4:.5 G4:.5 E4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+};
+const HARK_BASS = {
+  F: "F2 C3 F2 C3",
+  "F-C-F": "F2 C3 F2 F2",
+  C: "C3 G2 C3 G2",
+  "C-G-C": "C3 G2 C3 C3",
+  "C-F-C": "C3 F2 F2 C3",
+  Bb: "Bb2 F2 Bb2 F2",
+  "Gm-D-Gm": "G2 D3 G2 G2",
+  "C-F": "C3 C3 F2 F2",
+};
+const HARK_CHORDS = "F F F F-C-F  F F C C-G-C  F C-F-C F C-F-C  Bb Gm-D-Gm C-F F-C-F  Bb Gm-D-Gm C-F F-C-F";
+const hark = {
+  tune: `C4 F4 F4:1.5 E4:.5 | F4 A4 A4 G4 | C5 C5 C5:1.5 Bb4:.5 | A4 G4 A4:2 |
+    C4 F4 F4:1.5 E4:.5 | F4 A4 A4 G4 | C5 G4 G4:1.5 E4:.5 | E4 D4 C4:2 |
+    C5 C5 C5 F4 | Bb4 A4 A4 G4 | C5 C5 C5 F4 | Bb4 A4 A4 G4 |
+    D5 D5 D5 C5 | Bb4 A4 Bb4:2 | G4 A4:.5 Bb4:.5 C5:1.5 F4:.5 | F4 G4 A4:2 |
+    D5:1.5 D5:.5 D5 C5 | Bb4 A4 Bb4:2 | G4 A4:.5 Bb4:.5 C5:1.5 F4:.5 | F4 G4 F4:2`,
+  harmony: `A3 C4 C4:1.5 C4:.5 | C4 F4 F4 E4 | F4 F4 F4:1.5 G4:.5 | F4 E4 F4:2 |
+    A3 C4 C4:1.5 C4:.5 | C4 F4 F4 E4 | E4 E4 E4:1.5 C4:.5 | C4 B3 G3:2 |
+    A4 A4 A4 C4 | E4 F4 F4 E4 | A4 A4 A4 C4 | E4 F4 F4 E4 |
+    F4 F4 F4 F4 | G4 F#4 G4:2 | E4 F4:.5 G4:.5 A4:1.5 C4:.5 | C4 E4 F4:2 |
+    F4:1.5 F4:.5 F4 F4 | G4 F#4 G4:2 | E4 F4:.5 G4:.5 A4:1.5 C4:.5 | C4 C4 A3:2`,
+  ripple: bars(HARK_RIPPLES, HARK_CHORDS),
+  bass: bars(HARK_BASS, HARK_CHORDS),
+  lightDrums: bars(DRUM_BARS, "light light light light  light light light light  light light light light  light light light light  light light light fill"),
+  fullDrums: bars(DRUM_BARS, "full full full full  full full full fill  full full full full  full full full full  full full full fill"),
+};
+
+// Auld Lang Syne (Scottish), in F.
+const AULD_RIPPLES = {
+  F: "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  C7: "Bb3:.5 C4:.5 E4:.5 C4:.5 Bb3:.5 C4:.5 E4:.5 C4:.5",
+  Bb: "Bb3:.5 D4:.5 F4:.5 D4:.5 Bb3:.5 D4:.5 F4:.5 D4:.5",
+  "Bb-C": "Bb3:.5 D4:.5 F4:.5 D4:.5 Bb3:.5 D4:.5 Bb3:.5 E4:.5",
+};
+const AULD_BASS = { F: "F2 C3 F2 C3", C7: "C3 G2 C3 G2", Bb: "Bb2 F2 Bb2 F2", "Bb-C": "Bb2 F2 Bb2 C3" };
+const AULD_CHORDS = "F  F C7 F Bb  F C7 Bb-C F  F C7 F Bb  F C7 Bb-C F";
+const auldLang = {
+  tune: `-:3 C4 | F4:1.5 F4:.5 F4 A4 | G4:1.5 F4:.5 G4 A4 | F4:1.5 F4:.5 A4 C5 | D5:3 D5 |
+    C5:1.5 A4:.5 A4 F4 | G4:1.5 F4:.5 G4 A4 | F4:1.5 D4:.5 D4 C4 | F4:3 D5 |
+    C5:1.5 A4:.5 A4 F4 | G4:1.5 F4:.5 G4 D5 | C5:1.5 A4:.5 A4 C5 | D5:3 D5 |
+    C5:1.5 A4:.5 A4 F4 | G4:1.5 F4:.5 G4 A4 | F4:1.5 D4:.5 D4 C4 | F4:3 -`,
+  harmony: `-:3 A3 | C4:1.5 C4:.5 C4 F4 | E4:1.5 C4:.5 E4 E4 | C4:1.5 C4:.5 F4 A4 | F4:3 Bb4 |
+    A4:1.5 F4:.5 F4 C4 | E4:1.5 C4:.5 E4 E4 | D4:1.5 Bb3:.5 Bb3 Bb3 | A3:3 Bb4 |
+    A4:1.5 F4:.5 F4 C4 | E4:1.5 C4:.5 E4 Bb4 | A4:1.5 F4:.5 F4 A4 | F4:3 Bb4 |
+    A4:1.5 F4:.5 F4 C4 | E4:1.5 C4:.5 E4 E4 | D4:1.5 Bb3:.5 Bb3 Bb3 | A3:3 -`,
+  ripple: bars(AULD_RIPPLES, AULD_CHORDS),
+  bass: bars(AULD_BASS, AULD_CHORDS),
+  lightDrums: bars(DRUM_BARS, "light  light light light light  light light light light  light light light light  light light light fill"),
+  fullDrums: bars(DRUM_BARS, "full  full full full full  full full full fill  full full full full  full full full fill"),
+};
+
+// What Child Is This (tune "Greensleeves", English), in E minor, with three beats to a bar.
+// A harmony follows the tune in the refrain only.
+const CHILD_RIPPLES = {
+  Em: "B3:.5 E4:.5 G4:.5 E4:.5 B3:.5 E4:.5",
+  G: "B3:.5 D4:.5 G4:.5 D4:.5 B3:.5 D4:.5",
+  D: "A3:.5 D4:.5 F#4:.5 D4:.5 A3:.5 D4:.5",
+  B: "B3:.5 D#4:.5 F#4:.5 D#4:.5 B3:.5 F#4:.5",
+};
+const CHILD_BASS = { Em: "E3 B2 B2", G: "G2 D3 D3", D: "D3 A2 A2", B: "B2 F#2 F#2" };
+const CHILD_VERSE = "Em  Em Em D D  Em Em B B  Em Em D D  Em B Em Em";
+const CHILD_REFRAIN = "G G D D  Em Em B B  G G D D  Em B Em";
+const whatChild = {
+  verseTune: `-:2 E4 | G4:2 A4 | B4:1.5 C5:.5 B4 | A4:2 F#4 | D4:1.5 E4:.5 F#4 |
+    G4:2 E4 | E4:1.5 D#4:.5 E4 | F#4:2 D#4 | B3:2 E4 |
+    G4:2 A4 | B4:1.5 C5:.5 B4 | A4:2 F#4 | D4:1.5 E4:.5 F#4 |
+    G4:1.5 F#4:.5 E4 | D#4:1.5 C#4:.5 D#4 | E4:3 | E4:3`,
+  refrainTune: `D5:3 | D5:1.5 C#5:.5 B4 | A4:2 F#4 | D4:1.5 E4:.5 F#4 |
+    G4:2 E4 | E4:1.5 D#4:.5 E4 | F#4:2 D#4 | B3:3 |
+    D5:3 | D5:1.5 C#5:.5 B4 | A4:2 F#4 | D4:1.5 E4:.5 F#4 |
+    G4:1.5 F#4:.5 E4 | D#4:1.5 C#4:.5 D#4 | E4:3`,
+  refrainHarmony: `B4:3 | B4:1.5 A4:.5 G4 | F#4:2 D4 | A3:1.5 A3:.5 D4 |
+    E4:2 B3 | B3:1.5 B3:.5 B3 | D#4:2 B3 | F#3:3 |
+    B4:3 | B4:1.5 A4:.5 G4 | F#4:2 D4 | A3:1.5 A3:.5 D4 |
+    E4:1.5 D4:.5 B3 | B3:1.5 B3:.5 B3 | B3:3`,
+  verseHarmony: bars(CHILD_RIPPLES, CHILD_VERSE),
+  bass: bars(CHILD_BASS, `${CHILD_VERSE} ${CHILD_REFRAIN}`),
+  verseDrums: bars(WALTZ_BARS, "light  light light light light  light light light light  light light light light  light light light light"),
+  refrainDrums: bars(WALTZ_BARS, "full full full full  full full full full  full full full full  full full full"),
+};
+
+// O Holy Night (Adolphe Adam, 1847), in C. The drums wait for "Fall on your knees".
+const HOLY_RIPPLES = {
+  C: "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 C4:.5 E4:.5 C4:.5",
+  "C-F": "G3:.5 C4:.5 E4:.5 C4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "C-G7": "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 B3:.5 D4:.5 F4:.5",
+  "C-Em": "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 B3:.5 E4:.5 B3:.5",
+  "Em-B": "G3:.5 B3:.5 E4:.5 B3:.5 F#3:.5 B3:.5 D#4:.5 B3:.5",
+  Em: "G3:.5 B3:.5 E4:.5 B3:.5 G3:.5 B3:.5 E4:.5 B3:.5",
+  G7: "G3:.5 B3:.5 D4:.5 F4:.5 D4:.5 B3:.5 D4:.5 F4:.5",
+  Am: "A3:.5 C4:.5 E4:.5 C4:.5 A3:.5 C4:.5 E4:.5 C4:.5",
+  Dm: "A3:.5 D4:.5 F4:.5 D4:.5 A3:.5 D4:.5 F4:.5 D4:.5",
+};
+const HOLY_BASS = {
+  C: "C3:2 G2:2",
+  "C-F": "C3:2 F2:2",
+  "C-G7": "G2:2 G2:2",
+  "C-Em": "C3:2 E3:2",
+  "Em-B": "B2:2 B2:2",
+  Em: "E3:2 B2:2",
+  G7: "G2:2 D3:2",
+  Am: "A2:2 E3:2",
+  Dm: "D3:2 A2:2",
+};
+const HOLY_CHORDS = "C  C-F C C-G7 C  C-F C-Em Em-B Em  G7 C G7 C  Am Em Dm Am  C-G7 C-F C-F C  G7 C C-G7 C";
+const holyNight = {
+  tune: `-:2 E4 E4:.75 E4:.25 | G4:1.75 G4:.25 A4:.75 A4:.25 F4:.75 A4:.25 | C5:2 G4:.5 -:.25 G4:.25 E4:.75 D4:.25 |
+    C4 E4:.75 F4:.25 G4 F4:.75 D4:.25 | C4:2 E4 E4:.75 E4:.25 |
+    G4:1.75 G4:.25 A4:.75 A4:.25 F4:.75 A4:.25 | C5:2 G4:.5 -:.25 G4:.25 F#4:.75 E4:.25 |
+    B4 G4:.75 A4:.25 B4 C5:.75 B4:.25 | E4:3.5 -:.25 G4:.25 |
+    G4 A4 D4 G4 | A4:.75 G4:.25 C5:.75 E4:.25 A4 G4:.5 -:.25 G4:.25 | G4 A4 D4 G4 | A4:.75 G4:.25 C5:.75 E4:.25 G4:1.5 -:.5 |
+    C5:3 B4:.75 A4:.25 | B4:3 B4 | D5:2.75 A4:.25 A4:.75 A4:.25 | C5:2 C5:1.5 -:.25 C5:.25 |
+    E5:2 D5:1.75 G4:.25 | C5:3 B4:.75 A4:.25 | G4:2.75 G4:.25 A4:.75 G4:.25 | G4:3.5 -:.25 C5:.25 |
+    D5:3.75 G4:.25 | E5:3 D5 | C5:2 B4:.75 B4:.25 C5:.75 D5:.25 | C5:4`,
+  ripple: bars(HOLY_RIPPLES, HOLY_CHORDS),
+  bass: bars(HOLY_BASS, HOLY_CHORDS),
+  drums: bars({ ...DRUM_BARS, rest: "-:4" }, "rest  rest rest rest rest  rest rest rest rest  rest rest rest fill  light light light light  light light light light  light light light light"),
+};
+
 export const SONGS = {
   jingleBells: {
     title: "Jingle Bells",
@@ -224,6 +384,61 @@ export const SONGS = {
     beatsPerMinute: 96,
     beatsPerBar: 3,
     voices: { melody: [silent.tune], harmony: [silent.ripple], bass: [silent.bass] },
+  },
+  oTannenbaum: {
+    title: "O Tannenbaum",
+    beatsPerMinute: 108,
+    beatsPerBar: 3,
+    voices: {
+      melody: [tannenbaum.tune, tannenbaum.tune],
+      harmony: [tannenbaum.ripple, tannenbaum.harmony],
+      bass: [tannenbaum.bass, tannenbaum.bass],
+      drums: [tannenbaum.lightDrums, tannenbaum.fullDrums],
+    },
+  },
+  harkTheHerald: {
+    title: "Hark! The Herald Angels Sing",
+    beatsPerMinute: 126,
+    beatsPerBar: 4,
+    voices: {
+      melody: [hark.tune, hark.tune],
+      harmony: [hark.ripple, hark.harmony],
+      bass: [hark.bass, hark.bass],
+      drums: [hark.lightDrums, hark.fullDrums],
+    },
+  },
+  auldLangSyne: {
+    title: "Auld Lang Syne",
+    beatsPerMinute: 108,
+    beatsPerBar: 4,
+    voices: {
+      melody: [auldLang.tune, auldLang.tune],
+      harmony: [auldLang.ripple, auldLang.harmony],
+      bass: [auldLang.bass, auldLang.bass],
+      drums: [auldLang.lightDrums, auldLang.fullDrums],
+    },
+  },
+  whatChildIsThis: {
+    title: "What Child Is This",
+    beatsPerMinute: 132,
+    beatsPerBar: 3,
+    voices: {
+      melody: [whatChild.verseTune, whatChild.refrainTune],
+      harmony: [whatChild.verseHarmony, whatChild.refrainHarmony],
+      bass: [whatChild.bass],
+      drums: [whatChild.verseDrums, whatChild.refrainDrums],
+    },
+  },
+  oHolyNight: {
+    title: "O Holy Night",
+    beatsPerMinute: 82,
+    beatsPerBar: 4,
+    voices: {
+      melody: [holyNight.tune],
+      harmony: [holyNight.ripple],
+      bass: [holyNight.bass],
+      drums: [holyNight.drums],
+    },
   },
 };
 

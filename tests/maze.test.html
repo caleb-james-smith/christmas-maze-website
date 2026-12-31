@@ -409,11 +409,11 @@
       });
     });
 
-    test("level 12 has more and faster hearts than level 8", () => {
-      const [l8, l12] = [LEVELS[7], LEVELS[11]];
-      assert(l8.enemy === "Hearts" && l12.enemy === "Hearts", "both hearts");
-      assert(l12.enemyPaths.length > l8.enemyPaths.length, "more");
-      assert(l12.enemySpeed > l8.enemySpeed, "faster");
+    test("level 12 has more and faster hearts than level 7", () => {
+      const [l7, l12] = [LEVELS[6], LEVELS[11]];
+      assert(l7.enemy === "Hearts" && l12.enemy === "Hearts", "both hearts");
+      assert(l12.enemyPaths.length > l7.enemyPaths.length, "more");
+      assert(l12.enemySpeed > l7.enemySpeed, "faster");
     });
 
     LEVELS.forEach((level) => {

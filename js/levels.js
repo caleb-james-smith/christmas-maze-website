@@ -6,7 +6,8 @@
 //   E  enemy spawn
 //
 // timeLimit is in seconds: 60 + 10 × (level − 1). enemySpeed is in tiles per second.
-// song names an entry in js/songs.js. Three songs take turns.
+// song names an entry in js/songs.js. Where it is marked as a stand-in, the song chosen in the
+// Level Roster is still under copyright, so a public-domain one plays for now.
 // enemyPaths has one path per E tile, in reading order. Each is a list of [col, row]
 // corners that the enemy patrols back and forth.
 
@@ -21,7 +22,7 @@ export const LEVELS = [
     enemyIcon: "🐱",
     timeLimit: 60,
     enemySpeed: 2,
-    song: "deckTheHalls",
+    song: "oTannenbaum",
     map: [
       "###############",
       "#S..........*.#",
@@ -47,7 +48,7 @@ export const LEVELS = [
     enemyIcon: "🏈",
     timeLimit: 70,
     enemySpeed: 2,
-    song: "joyToTheWorld",
+    song: "deckTheHalls", // stand-in
     map: [
       "#################",
       "#..........T....#",
@@ -75,7 +76,7 @@ export const LEVELS = [
     enemyIcon: "👧",
     timeLimit: 80,
     enemySpeed: 2.2,
-    song: "godRestYe",
+    song: "joyToTheWorld", // stand-in
     map: [
       "#################",
       "#*....#*......D.#",
@@ -106,7 +107,7 @@ export const LEVELS = [
     enemyIcon: "🌞",
     timeLimit: 90,
     enemySpeed: 2.4,
-    song: "deckTheHalls",
+    song: "jingleBells", // stand-in
     map: [
       "###################",
       "#*..............#S#",
@@ -137,7 +138,7 @@ export const LEVELS = [
     enemyIcon: "🐻‍❄️",
     timeLimit: 100,
     enemySpeed: 2.5,
-    song: "joyToTheWorld",
+    song: "joyToTheWorld", // stand-in
     map: [
       "#####################",
       "#.#...E.#...#..*....#",
@@ -168,7 +169,7 @@ export const LEVELS = [
     enemyIcon: "🚕",
     timeLimit: 110,
     enemySpeed: 2.6,
-    song: "godRestYe",
+    song: "deckTheHalls", // stand-in
     map: [
       "#####################",
       "#.T.................#",
@@ -194,15 +195,15 @@ export const LEVELS = [
   },
   {
     id: 7,
-    character: "George Bailey",
-    characterIcon: "👨",
-    item: "Trains",
-    itemIcon: "🚂",
-    enemy: "Dollar signs",
-    enemyIcon: "💰",
+    character: "Mr. Potter",
+    characterIcon: "👴",
+    item: "Dollar bills",
+    itemIcon: "💵",
+    enemy: "Hearts",
+    enemyIcon: "❤️",
     timeLimit: 120,
     enemySpeed: 2.8,
-    song: "deckTheHalls",
+    song: "harkTheHerald",
     map: [
       "#######################",
       "#S......#..*#....*..#.#",
@@ -228,15 +229,15 @@ export const LEVELS = [
   },
   {
     id: 8,
-    character: "Mr. Potter",
-    characterIcon: "👴",
-    item: "Dollar bills",
-    itemIcon: "💵",
-    enemy: "Hearts",
-    enemyIcon: "❤️",
+    character: "George Bailey",
+    characterIcon: "👨",
+    item: "Trains",
+    itemIcon: "🚂",
+    enemy: "Dollar signs",
+    enemyIcon: "💰",
     timeLimit: 130,
     enemySpeed: 2.8,
-    song: "joyToTheWorld",
+    song: "auldLangSyne",
     map: [
       "#########################",
       "#S....#...#....*#...E...#",
@@ -270,7 +271,7 @@ export const LEVELS = [
     enemyIcon: "🐶",
     timeLimit: 140,
     enemySpeed: 3,
-    song: "godRestYe",
+    song: "whatChildIsThis",
     map: [
       "#######################",
       "#.#.E..*#.......#....S#",
@@ -306,7 +307,7 @@ export const LEVELS = [
     enemyIcon: "👻",
     timeLimit: 150,
     enemySpeed: 3.2,
-    song: "deckTheHalls",
+    song: "godRestYe",
     map: [
       "#########################",
       "#.....................T.#",
@@ -343,7 +344,7 @@ export const LEVELS = [
     enemyIcon: "🥦",
     timeLimit: 160,
     enemySpeed: 3.2,
-    song: "joyToTheWorld",
+    song: "silentNight",
     map: [
       "###########################",
       "#...#*...E..#...........D.#",
@@ -380,7 +381,7 @@ export const LEVELS = [
     enemyIcon: "❤️",
     timeLimit: 170,
     enemySpeed: 3.6,
-    song: "godRestYe",
+    song: "godRestYe", // stand-in
     map: [
       "###########################",
       "#S..#*..#..*#.......#....*#",
@@ -420,7 +421,7 @@ export const LEVELS = [
     enemyIcon: "🐺",
     timeLimit: 180,
     enemySpeed: 3.6,
-    song: "deckTheHalls",
+    song: "oHolyNight",
     map: [
       "#############################",
       "#T#........................S#",
@@ -460,7 +461,7 @@ export const LEVELS = [
     enemyIcon: "🐲",
     timeLimit: 190,
     enemySpeed: 4,
-    song: "joyToTheWorld",
+    song: "jingleBells", // stand-in
     map: [
       "#############################",
       "#..T........................#",

@@ -85,7 +85,7 @@ christmas-maze-website/
 
 ### Phase 6 — All levels and polish ✅
 - [x] Build all 14 levels from the roster, getting harder as they go
-  (for example, level 12 has more and faster hearts than level 8)
+  (for example, level 12 has more and faster hearts than level 7)
 - [x] Level validation runs when each level loads (the tests already check every level)
 - [x] Level intro screen showing the character, item, and enemy
 - [x] Falling snow (respecting reduced motion), twinkling tree, pause
@@ -95,7 +95,8 @@ christmas-maze-website/
 - [x] Audio setup, with separate music and effects volumes, Mute all, and saved settings
 - [x] Sound effects
 - [x] Music sequencer, with one song (Deck the Halls) to settle the sound
-- [x] The other songs, assigned to the title, levels, and win screen
+- [x] The public-domain songs, assigned to the title, levels, and win screen
+- [ ] Decide what to do about the seven roster songs still under copyright (stand-ins play for now)
 - [ ] Listening checks in Chrome, Firefox, Safari, and on a phone
 
 ## Testing

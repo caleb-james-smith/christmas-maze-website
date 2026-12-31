@@ -52,8 +52,8 @@ have been collected.
 - **Count and speed are set per level.** The number of enemies comes from the `E` tiles in the map, and
   `enemySpeed` in the level data sets how many tiles per second they move. Later levels generally have
   more and faster enemies.
-- **Hearts (levels 8 and 12):** Hearts are the enemy in both Mr. Potter's level (8) and The Grinch's
-  level (12). Level 12 has **more hearts** than level 8, and they **move faster**.
+- **Hearts (levels 7 and 12):** Hearts are the enemy in both Mr. Potter's level (7) and The Grinch's
+  level (12). Level 12 has **more hearts** than level 7, and they **move faster**.
 - Each `E` tile has one path in `enemyPaths`, paired in reading order (top to bottom, left to right).
   The enemy starts on its `E` tile and turns back at each end of the path.
 - **Caught:** if an enemy and the player share a tile (or swap tiles), the player is caught and loses
@@ -87,24 +87,24 @@ have been collected.
 
 ## 4. Level Roster
 
-Each row is one level. The character, item, and enemy in a row are all used together in that level.
+Each row is one level. The character, item, enemy, and song in a row are all used together in that level.
 
-| Level | Character         | Item              | Enemy         |
-|------:|-------------------|-------------------|---------------|
-| 1    | Mouse              | Cheese            | Cats          |
-| 2    | Charlie Brown      | Ornaments         | Footballs     |
-| 3    | Linus              | Blankets          | Girls         |
-| 4    | Frosty the Snowman | Snowflakes        | Suns          |
-| 5    | Rudolph            | Candy canes       | Yetis         |
-| 6    | Buddy the Elf      | Bottles of syrup  | Taxis         |
-| 7    | George Bailey      | Trains            | Dollar signs  |
-| 8    | Mr. Potter         | Dollar bills      | Hearts        |
-| 9    | Tiny Tim           | Oranges           | Dogs          |
-| 10   | Ebenezer Scrooge   | Coins             | Ghosts        |
-| 11   | Cindy-Lou Who      | Chocolates        | Vegetables    |
-| 12   | The Grinch         | Presents          | Hearts        |
-| 13   | Mrs. Claus         | Milk              | Wolves        |
-| 14   | Santa Claus        | Cookies           | Dragons       |
+| Level | Character         | Item              | Enemy         | Song                            |
+|------:|-------------------|-------------------|---------------|---------------------------------|
+| 1    | Mouse              | Cheese            | Cats          | O Tannenbaum                    |
+| 2    | Charlie Brown      | Ornaments         | Footballs     | Christmas Is Coming             |
+| 3    | Linus              | Blankets          | Girls         | Linus And Lucy                  |
+| 4    | Frosty the Snowman | Snowflakes        | Suns          | Frosty the Snowman              |
+| 5    | Rudolph            | Candy canes       | Yetis         | Rudolph the Red Nosed-Reindeer  |
+| 6    | Buddy the Elf      | Bottles of syrup  | Taxis         | Santa Claus Is Comin' To Town   |
+| 7    | Mr. Potter         | Dollar bills      | Hearts        | Hark the Herald Angels Sing     |
+| 8    | George Bailey      | Trains            | Dollar signs  | Auld Lang Syne                  |
+| 9    | Tiny Tim           | Oranges           | Dogs          | What Child Is This              |
+| 10   | Ebenezer Scrooge   | Coins             | Ghosts        | God Rest Ye Merry Gentlemen     |
+| 11   | Cindy-Lou Who      | Chocolates        | Vegetables    | Silent Night                    |
+| 12   | The Grinch         | Presents          | Hearts        | You're a Mean One, Mr. Grinch   |
+| 13   | Mrs. Claus         | Milk              | Wolves        | O Holy Night                    |
+| 14   | Santa Claus        | Cookies           | Dragons       | Sleigh Ride                     |
 
 Levels should get harder as they go, with larger mazes, more items, and more or faster enemies.
 
@@ -148,7 +148,7 @@ Levels should get harder as they go, with larger mazes, more items, and more or 
   enemyIcon: "🐱", // emoji drawn for each enemy
   timeLimit: 60, // seconds: 60 + 10 × (level − 1)
   enemySpeed: 2, // tiles per second
-  song: "deckTheHalls", // an entry in js/songs.js
+  song: "oTannenbaum", // an entry in js/songs.js
   map: [
     "###########",
     "#S..*#...*#",
@@ -204,10 +204,11 @@ before a level restarts. The timer is paused while any overlay or screen is show
   and button press, plus a tick for each of the last 10 seconds. Steps make no sound.
 - **Music:** looping 8-bit chiptune arrangements of traditional, public-domain Christmas songs, both
   hymns and secular. Songs are stored as note data, separate from the instrument sounds.
-- **Songs:** Jingle Bells on the title screen, Silent Night on the win screen, and Deck the Halls, Joy to
-  the World, and God Rest Ye Merry Gentlemen taking turns in the levels. Each
-  level's song starts at its intro. Music softens while paused and after being caught or running out of
-  time, and carries on through a level restart. It stops for the level complete and game over jingles.
+- **Songs:** Jingle Bells on the title screen and Joy to the World on the win screen. Each level has the
+  song in the Level Roster (§4). The songs for levels 2–6, 12, and 14 are still under copyright and have
+  not been arranged, so until that is settled those levels play stand-ins, marked in `js/levels.js`.
+- Each level's song starts at its intro. Music softens while paused and after being caught or running
+  out of time, and carries on through a level restart. It stops for the level complete and game over jingles.
 - **Sound panel:** the speaker button opens separate Music and Sound effects volume sliders and a
   Mute all button. Opening it pauses a level in progress, which stays paused until the player resumes.
 - Muting keeps both slider positions. By default sound is on, with music and effects both at 50%.
