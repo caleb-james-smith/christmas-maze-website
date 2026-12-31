@@ -11,7 +11,7 @@ const LOUDNESS = 0.7; // keeps the music under the sound effects when both slide
 const QUIET = 0.35; // share of that loudness while the music is in the background
 
 const TITLE_SONG = "jingleBells";
-const WIN_SONG = "joyToTheWorld";
+const WIN_SONG = "weWishYou";
 const START_SECONDS = 0.3; // lets the last song fade first
 const WIN_START_SECONDS = 1.8; // lets the win jingle finish
 

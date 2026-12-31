@@ -96,7 +96,7 @@ christmas-maze-website/
 - [x] Sound effects
 - [x] Music sequencer, with one song (Deck the Halls) to settle the sound
 - [x] The public-domain songs, assigned to the title, levels, and win screen
-- [ ] Decide what to do about the seven roster songs still under copyright (stand-ins play for now)
+- [x] Replace the roster songs that are still under copyright with public-domain ones
 - [ ] Listening checks in Chrome, Firefox, Safari, and on a phone
 
 ## Testing

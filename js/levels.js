@@ -6,8 +6,7 @@
 //   E  enemy spawn
 //
 // timeLimit is in seconds: 60 + 10 × (level − 1). enemySpeed is in tiles per second.
-// song names an entry in js/songs.js. Where it is marked as a stand-in, the song chosen in the
-// Level Roster is still under copyright, so a public-domain one plays for now.
+// song names an entry in js/songs.js.
 // enemyPaths has one path per E tile, in reading order. Each is a list of [col, row]
 // corners that the enemy patrols back and forth.
 
@@ -48,7 +47,7 @@ export const LEVELS = [
     enemyIcon: "🏈",
     timeLimit: 70,
     enemySpeed: 2,
-    song: "deckTheHalls", // stand-in
+    song: "hereWeCome",
     map: [
       "#################",
       "#..........T....#",
@@ -76,7 +75,7 @@ export const LEVELS = [
     enemyIcon: "👧",
     timeLimit: 80,
     enemySpeed: 2.2,
-    song: "joyToTheWorld", // stand-in
+    song: "angelsWeHaveHeard",
     map: [
       "#################",
       "#*....#*......D.#",
@@ -107,7 +106,7 @@ export const LEVELS = [
     enemyIcon: "🌞",
     timeLimit: 90,
     enemySpeed: 2.4,
-    song: "jingleBells", // stand-in
+    song: "firstNoel",
     map: [
       "###################",
       "#*..............#S#",
@@ -138,7 +137,7 @@ export const LEVELS = [
     enemyIcon: "🐻‍❄️",
     timeLimit: 100,
     enemySpeed: 2.5,
-    song: "joyToTheWorld", // stand-in
+    song: "upOnTheHousetop",
     map: [
       "#####################",
       "#.#...E.#...#..*....#",
@@ -169,7 +168,7 @@ export const LEVELS = [
     enemyIcon: "🚕",
     timeLimit: 110,
     enemySpeed: 2.6,
-    song: "deckTheHalls", // stand-in
+    song: "deckTheHalls",
     map: [
       "#####################",
       "#.T.................#",
@@ -381,7 +380,7 @@ export const LEVELS = [
     enemyIcon: "❤️",
     timeLimit: 170,
     enemySpeed: 3.6,
-    song: "godRestYe", // stand-in
+    song: "carolOfTheBells",
     map: [
       "###########################",
       "#S..#*..#..*#.......#....*#",
@@ -461,7 +460,7 @@ export const LEVELS = [
     enemyIcon: "🐲",
     timeLimit: 190,
     enemySpeed: 4,
-    song: "jingleBells", // stand-in
+    song: "joyToTheWorld",
     map: [
       "#############################",
       "#..T........................#",

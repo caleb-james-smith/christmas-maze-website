@@ -92,19 +92,19 @@ Each row is one level. The character, item, enemy, and song in a row are all use
 | Level | Character         | Item              | Enemy         | Song                            |
 |------:|-------------------|-------------------|---------------|---------------------------------|
 | 1    | Mouse              | Cheese            | Cats          | O Tannenbaum                    |
-| 2    | Charlie Brown      | Ornaments         | Footballs     | Christmas Is Coming             |
-| 3    | Linus              | Blankets          | Girls         | Linus And Lucy                  |
-| 4    | Frosty the Snowman | Snowflakes        | Suns          | Frosty the Snowman              |
-| 5    | Rudolph            | Candy canes       | Yetis         | Rudolph the Red Nosed-Reindeer  |
-| 6    | Buddy the Elf      | Bottles of syrup  | Taxis         | Santa Claus Is Comin' To Town   |
+| 2    | Charlie Brown      | Ornaments         | Footballs     | Here We Come A-wassailing       |
+| 3    | Linus              | Blankets          | Girls         | Angels We Have Heard On High    |
+| 4    | Frosty the Snowman | Snowflakes        | Suns          | The First Noel                  |
+| 5    | Rudolph            | Candy canes       | Yetis         | Up On the Housetop              |
+| 6    | Buddy the Elf      | Bottles of syrup  | Taxis         | Deck the Halls                  |
 | 7    | Mr. Potter         | Dollar bills      | Hearts        | Hark the Herald Angels Sing     |
 | 8    | George Bailey      | Trains            | Dollar signs  | Auld Lang Syne                  |
 | 9    | Tiny Tim           | Oranges           | Dogs          | What Child Is This              |
 | 10   | Ebenezer Scrooge   | Coins             | Ghosts        | God Rest Ye Merry Gentlemen     |
 | 11   | Cindy-Lou Who      | Chocolates        | Vegetables    | Silent Night                    |
-| 12   | The Grinch         | Presents          | Hearts        | You're a Mean One, Mr. Grinch   |
+| 12   | The Grinch         | Presents          | Hearts        | Carol of the Bells              |
 | 13   | Mrs. Claus         | Milk              | Wolves        | O Holy Night                    |
-| 14   | Santa Claus        | Cookies           | Dragons       | Sleigh Ride                     |
+| 14   | Santa Claus        | Cookies           | Dragons       | Joy to the World                |
 
 Levels should get harder as they go, with larger mazes, more items, and more or faster enemies.
 
@@ -204,9 +204,8 @@ before a level restarts. The timer is paused while any overlay or screen is show
   and button press, plus a tick for each of the last 10 seconds. Steps make no sound.
 - **Music:** looping 8-bit chiptune arrangements of traditional, public-domain Christmas songs, both
   hymns and secular. Songs are stored as note data, separate from the instrument sounds.
-- **Songs:** Jingle Bells on the title screen and Joy to the World on the win screen. Each level has the
-  song in the Level Roster (§4). The songs for levels 2–6, 12, and 14 are still under copyright and have
-  not been arranged, so until that is settled those levels play stand-ins, marked in `js/levels.js`.
+- **Songs:** Jingle Bells on the title screen and We Wish You a Merry Christmas on the win screen. Each
+  level has its own song, set in the Level Roster (§4). All are in the public domain.
 - Each level's song starts at its intro. Music softens while paused and after being caught or running
   out of time, and carries on through a level restart. It stops for the level complete and game over jingles.
 - **Sound panel:** the speaker button opens separate Music and Sound effects volume sliders and a

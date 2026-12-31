@@ -328,6 +328,222 @@ const holyNight = {
   drums: bars({ ...DRUM_BARS, rest: "-:4" }, "rest  rest rest rest rest  rest rest rest rest  rest rest rest fill  light light light light  light light light light  light light light light"),
 };
 
+// Here We Come A-wassailing (English), in D. It changes from a lilting six to a steady four, so a beat
+// here is an eighth note of the lilting part: six to a bar, with 1.5 to each step of the steady part.
+const WASSAIL_RIPPLES = {
+  "lilt-D": "A3 D4 F#4 A3 D4 F#4",
+  "lilt-D-A": "A3 D4 F#4 A3 C#4 G4",
+  "lilt-G-D": "B3 D4 G4 A3 D4 F#4",
+  "lilt-A": "A3 C#4 E4 A3 C#4 E4",
+  D: "A3:.75 D4:.75 F#4:.75 D4:.75 A3:.75 D4:.75 F#4:.75 D4:.75",
+  Em: "B3:.75 E4:.75 G4:.75 E4:.75 B3:.75 E4:.75 B3:.75 D4:.75",
+  A: "A3:.75 C#4:.75 E4:.75 C#4:.75 A3:.75 C#4:.75 E4:.75 C#4:.75",
+  "D-G": "A3:.75 D4:.75 F#4:.75 D4:.75 B3:.75 D4:.75 G4:.75 D4:.75",
+  "D-A": "A3:.75 D4:.75 F#4:.75 D4:.75 A3:.75 C#4:.75 G4:.75 C#4:.75",
+  "D-B": "A3:.75 D4:.75 F#4:.75 D4:.75 B3:.75 D#4:.75 F#4:.75 D#4:.75",
+  "Em-A": "B3:.75 E4:.75 G4:.75 E4:.75 A3:.75 D4:.75 C#4:.75 E4:.75",
+};
+const WASSAIL_BASS = {
+  "lilt-D": "D3:3 A2:3",
+  "lilt-D-A": "D3:3 A2:3",
+  "lilt-G-D": "G2:3 D3:3",
+  "lilt-A": "A2:3 E3:3",
+  D: "D3:3 A2:3",
+  Em: "E3:3 B2:3",
+  A: "A2:3 E3:3",
+  "D-G": "D3:3 G2:3",
+  "D-A": "D3:3 A2:3",
+  "D-B": "D3:3 B2:3",
+  "Em-A": "E3:3 A2:3",
+};
+const WASSAIL_DRUMS = {
+  lightLilt: "K:2 H S:2 H",
+  light: "K:1.5 H:1.5 S:1.5 H:1.5",
+  fullLilt: "K H H S H H",
+  full: "K:.75 H:.75 H:.75 H:.75 S:.75 H:.75 H:.75 H:.75",
+  fill: "K:1.5 S:1.5 S:.75 S:.75 S:1.5",
+};
+const WASSAIL_CHORDS =
+  "lilt-D lilt-D lilt-D-A lilt-D lilt-G-D lilt-A  Em A  D-G D-A D-G D-A  D-B Em-A D Em-A  D-B Em-A D";
+const wassail = {
+  tune: `D4:2 E4 F#4:2 E4 | D4:2 E4 F#4:2 E4 | D4:2 A4 A4:2 A4 | A4:6 |
+    B4:2 B4 A4:2 F#4 | A4:3 G4:2 F#4 | E4:1.5 D4:1.5 E4:1.5 F#4:1.5 | G4:3 F#4:1.5 G4:1.5 |
+    A4:3 D5:1.5 B4:1.5 | A4:3 F#4:1.5 G4:1.5 | A4:1.5 A4:1.5 D5:1.5 B4:1.5 | A4:3 F#4:1.5 G4:1.5 |
+    A4:3 B4:1.5 F#4:1.5 | G4:1.5 E4:1.5 D4:1.5 C#4:1.5 | D4:2.25 E4:.75 F#4:1.5 D4:1.5 | G4:3 F#4:1.5 G4:1.5 |
+    A4:3 B4:1.5 F#4:1.5 | G4:1.5 E4:1.5 D4:1.5 C#4:1.5 | D4:3 -:3`,
+  harmony: `A3:2 A3 D4:2 A3 | A3:2 A3 D4:2 A3 | A3:2 F#4 E4:2 E4 | F#4:6 |
+    G4:2 G4 F#4:2 D4 | E4:3 E4:2 D4 | B3:1.5 B3:1.5 B3:1.5 D4:1.5 | E4:3 D4:1.5 E4:1.5 |
+    F#4:3 G4:1.5 G4:1.5 | F#4:3 D4:1.5 E4:1.5 | F#4:1.5 F#4:1.5 G4:1.5 G4:1.5 | F#4:3 D4:1.5 E4:1.5 |
+    F#4:3 D#4:1.5 D#4:1.5 | E4:1.5 B3:1.5 A3:1.5 A3:1.5 | A3:2.25 C#4:.75 D4:1.5 A3:1.5 | E4:3 C#4:1.5 E4:1.5 |
+    F#4:3 D#4:1.5 D#4:1.5 | E4:1.5 B3:1.5 A3:1.5 A3:1.5 | A3:3 -:3`,
+  ripple: bars(WASSAIL_RIPPLES, WASSAIL_CHORDS),
+  bass: bars(WASSAIL_BASS, WASSAIL_CHORDS),
+  lightDrums: bars(WASSAIL_DRUMS, "lightLilt lightLilt lightLilt lightLilt lightLilt lightLilt  light light  light light light light  light light light light  light light fill"),
+  fullDrums: bars(WASSAIL_DRUMS, "fullLilt fullLilt fullLilt fullLilt fullLilt fullLilt  full full  full full full full  full full full full  full full fill"),
+};
+
+// Angels We Have Heard on High (French, "Gloria"), in F.
+const ANGELS_RIPPLES = {
+  F: "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "C7-F": "Bb3:.5 C4:.5 E4:.5 C4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "F-C-F": "A3:.5 C4:.5 C4:.5 E4:.5 A3:.5 C4:.5 F4:.5 C4:.5",
+  "F-D7": "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5 F#4:.5 C4:.5",
+  "Gm-C7": "Bb3:.5 D4:.5 G4:.5 D4:.5 Bb3:.5 C4:.5 E4:.5 C4:.5",
+  "F-Bb": "A3:.5 C4:.5 F4:.5 C4:.5 Bb3:.5 D4:.5 F4:.5 D4:.5",
+  C: "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 C4:.5 E4:.5 C4:.5",
+  "F-C-F-Bb": "A3:.5 C4:.5 G3:.5 E4:.5 A3:.5 C4:.5 Bb3:.5 D4:.5",
+  "F-C": "A3:.5 C4:.5 F4:.5 C4:.5 G3:.5 C4:.5 E4:.5 C4:.5",
+};
+const ANGELS_BASS = {
+  F: "F2 C3 F2 C3",
+  "C7-F": "C3 C3 F2 C3",
+  "F-C-F": "F2 C3 F2 C3",
+  "F-D7": "F2 F2 D3 D3",
+  "Gm-C7": "G2 G2 C3 C3",
+  "F-Bb": "F2 F2 Bb2 Bb2",
+  C: "C3 G2 C3 G2",
+  "F-C-F-Bb": "F2 C3 F2 Bb2",
+  "F-C": "C3 C3 C3 C3",
+};
+const ANGELS_CHORDS = `F C7-F F-C-F F-C-F  F C7-F F-C-F F-C-F
+  F-D7 Gm-C7 F-Bb C F-C-F-Bb F-C  F-D7 Gm-C7 F-Bb C F-C-F-Bb F-C  F`;
+const angels = {
+  tune: `A4 A4 A4 C5 | C5:1.5 Bb4:.5 A4:2 | A4 G4 A4 C5 | A4:1.5 G4:.5 F4:2 |
+    A4 A4 A4 C5 | C5:1.5 Bb4:.5 A4:2 | A4 G4 A4 C5 | A4:1.5 G4:.5 F4:2 |
+    C5:2 D5:.5 C5:.5 Bb4:.5 A4:.5 | Bb4:2 C5:.5 Bb4:.5 A4:.5 G4:.5 | A4:2 Bb4:.5 A4:.5 G4:.5 F4:.5 | G4:1.5 C4:.5 C4:2 |
+    F4 G4 A4 Bb4 | A4:2 G4:2 |
+    C5:2 D5:.5 C5:.5 Bb4:.5 A4:.5 | Bb4:2 C5:.5 Bb4:.5 A4:.5 G4:.5 | A4:2 Bb4:.5 A4:.5 G4:.5 F4:.5 | G4:1.5 C4:.5 C4:2 |
+    F4 G4 A4 Bb4 | A4:2 G4:2 | F4:4`,
+  harmony: `F4 F4 F4 A4 | G4:1.5 G4:.5 F4:2 | F4 E4 F4 A4 | F4:1.5 E4:.5 C4:2 |
+    F4 F4 F4 A4 | G4:1.5 G4:.5 F4:2 | F4 E4 F4 A4 | F4:1.5 E4:.5 C4:2 |
+    A4:2 F#4:2 | G4:2 E4:2 | F4:2 D4:2 | E4:1.5 G3:.5 G3:2 | C4 C4 F4 F4 | F4:2 E4:2 |
+    A4:2 F#4:2 | G4:2 E4:2 | F4:2 D4:2 | E4:1.5 G3:.5 G3:2 | C4 C4 F4 F4 | F4:2 E4:2 | C4:4`,
+  ripple: bars(ANGELS_RIPPLES, ANGELS_CHORDS),
+  bass: bars(ANGELS_BASS, ANGELS_CHORDS),
+  lightDrums: bars(DRUM_BARS, "light light light light  light light light light  light light light light light light  light light light light light light  fill"),
+  fullDrums: bars(DRUM_BARS, "full full full full  full full full fill  full full full full full full  full full full full full full  fill"),
+};
+
+// The First Noel (English), in C, with three beats to a bar. A harmony follows the tune in the refrain.
+const NOEL_RIPPLES = {
+  C: "G3:.5 C4:.5 E4:.5 C4:.5 G3:.5 C4:.5",
+  F: "A3:.5 C4:.5 F4:.5 C4:.5 A3:.5 C4:.5",
+  "F-G-F": "A3:.5 C4:.5 B3:.5 D4:.5 A3:.5 C4:.5",
+  "C-F-G": "G3:.5 C4:.5 A3:.5 C4:.5 B3:.5 D4:.5",
+  "C-G7": "G3:.5 C4:.5 E4:.5 C4:.5 B3:.5 D4:.5",
+  "Am-Em-F": "A3:.5 C4:.5 G3:.5 B3:.5 A3:.5 C4:.5",
+  G7: "B3:.5 D4:.5 F4:.5 D4:.5 B3:.5 D4:.5",
+};
+const NOEL_BASS = {
+  C: "C3 G2 G2",
+  F: "F2 C3 C3",
+  "F-G-F": "F2 G2 F2",
+  "C-F-G": "C3 F2 G2",
+  "C-G7": "C3 C3 G2",
+  "Am-Em-F": "A2 E3 F2",
+  G7: "G2 D3 G2",
+};
+const NOEL_VERSE = "C C F-G-F C  F-G-F C-F-G C-G7 C";
+const NOEL_REFRAIN = "C C F C  Am-Em-F G7 C-G7 C";
+const noel = {
+  opening: "-:2 E4:.5 D4:.5",
+  verseTune: `C4:1.5 D4:.5 E4:.5 F4:.5 | G4:2 A4:.5 B4:.5 | C5 B4 A4 | G4:2 A4:.5 B4:.5 |
+    C5 B4 A4 | G4 A4 B4 | C5 G4 F4 | E4:2 E4:.5 D4:.5`,
+  refrainTune: `C4:1.5 D4:.5 E4:.5 F4:.5 | G4:2 C5:.5 B4:.5 | A4:2 A4 | G4:3 |
+    C5 B4 A4 | G4 A4 B4 | C5 G4 F4 | E4:2 -`,
+  refrainHarmony: `G3:1.5 B3:.5 C4:.5 D4:.5 | E4:2 E4 | F4:2 F4 | E4:3 |
+    E4 G4 F4 | D4 F4 F4 | E4 E4 D4 | C4:2 -`,
+  verseRipple: bars(NOEL_RIPPLES, NOEL_VERSE),
+  verseBass: bars(NOEL_BASS, NOEL_VERSE),
+  refrainBass: bars(NOEL_BASS, NOEL_REFRAIN),
+  lightDrums: bars(WALTZ_BARS, "light light light light  light light light light"),
+  fullDrums: bars(WALTZ_BARS, "full full full full  full full full full"),
+};
+
+// Up on the Housetop (Benjamin Hanby, 1864), in G. It shares most of its chords with Jingle Bells.
+const HOUSETOP_RIPPLES = {
+  ...JINGLE_RIPPLES,
+  "C-G": "C4:.5 E4:.5 G4:.5 E4:.5 B3:.5 D4:.5 G4:.5 D4:.5",
+  "D7-G": "C4:.5 D4:.5 F#4:.5 D4:.5 B3:.5 D4:.5 G4:.5 D4:.5",
+};
+const HOUSETOP_BASS = { ...JINGLE_BASS, "C-G": "C3 G2 G2 D3", "D7-G": "D3 A2 G2 G2" };
+const HOUSETOP_CHORDS = "G G C-G D7  G G C-G D7-G  C G D7 G  G C G D7-G";
+const housetop = {
+  tune: `D5 D5:.5 E5:.5 D5 B4:.5 A4:.5 | G4 B4 D5:2 | E5 E5 D5 B4 | A4 D5 D5:2 |
+    D5 D5:.5 E5:.5 D5 B4:.5 A4:.5 | G4 B4 D5:2 | E5 E5:.5 E5:.5 D5:.5 D5:.5 B4 | A4 D5 G4:2 |
+    C5 C5 E5:2 | D5 D5:.5 D5:.5 B4:2 | A4 C5 C5:2 | B4 D5:.5 D5:.5 G4 B4 |
+    D5 D5:.5 E5:.5 D5 B4 | C5 D5 E5 - | D5 D5:.5 E5:.5 D5:.5 D5:.5 B4 | A4 D5 G4 -`,
+  harmony: `B4 B4:.5 C5:.5 B4 G4:.5 F#4:.5 | D4 G4 B4:2 | G4 G4 G4 G4 | F#4 A4 A4:2 |
+    B4 B4:.5 C5:.5 B4 G4:.5 F#4:.5 | D4 G4 B4:2 | G4 G4:.5 G4:.5 G4:.5 G4:.5 G4 | F#4 F#4 D4:2 |
+    E4 E4 G4:2 | B4 B4:.5 B4:.5 G4:2 | F#4 A4 A4:2 | G4 B4:.5 B4:.5 D4 G4 |
+    B4 B4:.5 C5:.5 B4 G4 | E4 G4 G4 - | B4 B4:.5 C5:.5 B4:.5 B4:.5 G4 | F#4 F#4 D4 -`,
+  ripple: bars(HOUSETOP_RIPPLES, HOUSETOP_CHORDS),
+  bass: bars(HOUSETOP_BASS, HOUSETOP_CHORDS),
+  lightDrums: bars(DRUM_BARS, "light light light light  light light light light  light light light light  light light light fill"),
+  fullDrums: bars(DRUM_BARS, "full full full full  full full full fill  full full full full  full full full fill"),
+};
+
+// Carol of the Bells (Mykola Leontovych, "Shchedryk", 1916), in G minor, with three beats to a bar.
+// One bell-like bar repeats almost throughout. This is the tune only: the English words are newer.
+const BELL_BARS = {
+  bells: "Bb4 A4:.5 Bb4:.5 G4",
+  high: "D5 C5:.5 D5:.5 Bb4",
+  low: "G4 G4:.5 G4:.5 G4",
+  rest: "-:3",
+  G4: "G4:3",
+  F4: "F4:3",
+  Eb4: "Eb4:3",
+  D4: "D4:3",
+};
+const BELL_BASS = { rest: "-:3", G3: "G3:3", F3: "F3:3", Eb3: "Eb3:3", D3: "D3:3", C3: "C3:3", G2: "G2:3" };
+const bells = {
+  tune: `${bars(BELL_BARS, "bells bells bells bells  bells bells bells bells  bells bells bells bells  high high high high")} |
+    G5 G5:.5 G5:.5 F5:.5 Eb5:.5 | D5 D5:.5 D5:.5 C5:.5 Bb4:.5 | C5 C5:.5 C5:.5 D5:.5 C5:.5 | G4 G4:.5 G4:.5 G4 |
+    D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 Bb4:.5 | C5:.5 D5:.5 C5 Bb4 |
+    D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 Bb4:.5 | C5:.5 D5:.5 C5 Bb4 |
+    ${bars(BELL_BARS, "bells bells bells bells")}`,
+  harmony: `${bars(BELL_BARS, "rest rest rest rest  G4 F4 Eb4 D4  G4 F4 Eb4 D4  bells bells bells bells  low low low low")} |
+    A3:3 | F#4:2 G4 | A3:3 | F#4:2 G4 | ${bars(BELL_BARS, "rest rest rest rest")}`,
+  bass: bars(BELL_BASS, "rest rest rest rest  rest rest rest rest  G3 F3 Eb3 D3  G3 F3 Eb3 D3  Eb3 G2 C3 G2  D3 D3 D3 D3  G2 G2 G2 G2"),
+  lightDrums: bars({ ...WALTZ_BARS, rest: "-:3" }, "rest rest rest rest  rest rest rest rest  light light light light  light light light light  light light light light  light light light light  light light light light"),
+  fullDrums: bars(WALTZ_BARS, "light light light light  full full full full  full full full full  full full full full  full full full full  full full full full  light light light light"),
+};
+
+// We Wish You a Merry Christmas (English), in G, with three beats to a bar.
+const WISH_RIPPLES = {
+  G: "B3:.5 D4:.5 G4:.5 D4:.5 B3:.5 D4:.5",
+  C: "C4:.5 E4:.5 G4:.5 E4:.5 C4:.5 E4:.5",
+  A7: "C#4:.5 E4:.5 G4:.5 E4:.5 C#4:.5 E4:.5",
+  D7: "D4:.5 F#4:.5 A3:.5 D4:.5 C4:.5 D4:.5",
+  B7: "B3:.5 D#4:.5 F#4:.5 D#4:.5 B3:.5 D#4:.5",
+  Em: "B3:.5 E4:.5 B3:.5 D4:.5 B3:.5 E4:.5",
+  "C-D7": "C4:.5 E4:.5 C4:.5 E4:.5 C4:.5 D4:.5",
+};
+const WISH_BASS = {
+  G: "G2 D3 D3",
+  C: "C3 G2 G2",
+  A7: "A2 E3 E3",
+  D7: "D3 A2 A2",
+  B7: "B2 F#2 F#2",
+  Em: "E3 B2 B2",
+  "C-D7": "C3 A2 D3",
+};
+const WISH_CHORDS = "G  G C A7 D7  B7 Em C-D7 G  G D7 Em D7  D7 G C-D7 G";
+const wish = {
+  tune: `-:2 D4 | G4 G4:.5 A4:.5 G4:.5 F#4:.5 | E4 E4 E4 | A4 A4:.5 B4:.5 A4:.5 G4:.5 | F#4 D4 D4 |
+    B4 B4:.5 C5:.5 B4:.5 A4:.5 | G4 E4 D4:.5 D4:.5 | E4 A4 F#4 | G4:2 D4 |
+    G4 G4 G4 | F#4:2 F#4 | G4 F#4 E4 | D4:2 B4 |
+    C5 B4 A4 | D5 D4 D4:.5 D4:.5 | E4 A4 F#4 | G4:2 -`,
+  harmony: `-:2 B3 | D4 D4:.5 E4:.5 D4:.5 C4:.5 | C4 C4 C4 | E4 E4:.5 G4:.5 E4:.5 C#4:.5 | D4 A3 A3 |
+    F#4 F#4:.5 A4:.5 F#4:.5 D#4:.5 | E4 B3 B3:.5 B3:.5 | C4 E4 D4 | D4:2 B3 |
+    D4 D4 D4 | D4:2 D4 | E4 D4 B3 | A3:2 G4 |
+    A4 G4 F#4 | G4 B3 B3:.5 B3:.5 | C4 E4 D4 | B3:2 -`,
+  ripple: bars(WISH_RIPPLES, WISH_CHORDS),
+  bass: bars(WISH_BASS, WISH_CHORDS),
+  lightDrums: bars(WALTZ_BARS, "light  light light light light  light light light light  light light light light  light light light light"),
+  fullDrums: bars(WALTZ_BARS, "full  full full full full  full full full full  full full full full  full full full full"),
+};
+
 export const SONGS = {
   jingleBells: {
     title: "Jingle Bells",
@@ -438,6 +654,72 @@ export const SONGS = {
       harmony: [holyNight.ripple],
       bass: [holyNight.bass],
       drums: [holyNight.drums],
+    },
+  },
+  hereWeCome: {
+    title: "Here We Come A-wassailing",
+    beatsPerMinute: 330,
+    beatsPerBar: 6,
+    voices: {
+      melody: [wassail.tune, wassail.tune],
+      harmony: [wassail.ripple, wassail.harmony],
+      bass: [wassail.bass, wassail.bass],
+      drums: [wassail.lightDrums, wassail.fullDrums],
+    },
+  },
+  angelsWeHaveHeard: {
+    title: "Angels We Have Heard on High",
+    beatsPerMinute: 132,
+    beatsPerBar: 4,
+    voices: {
+      melody: [angels.tune, angels.tune],
+      harmony: [angels.ripple, angels.harmony],
+      bass: [angels.bass, angels.bass],
+      drums: [angels.lightDrums, angels.fullDrums],
+    },
+  },
+  firstNoel: {
+    title: "The First Noel",
+    beatsPerMinute: 112,
+    beatsPerBar: 3,
+    voices: {
+      melody: [noel.opening, noel.verseTune, noel.verseTune, noel.refrainTune],
+      harmony: [NOEL_RIPPLES.C, noel.verseRipple, noel.verseRipple, noel.refrainHarmony],
+      bass: [NOEL_BASS.C, noel.verseBass, noel.verseBass, noel.refrainBass],
+      drums: [WALTZ_BARS.light, noel.lightDrums, noel.lightDrums, noel.fullDrums],
+    },
+  },
+  upOnTheHousetop: {
+    title: "Up on the Housetop",
+    beatsPerMinute: 168,
+    beatsPerBar: 4,
+    voices: {
+      melody: [housetop.tune, housetop.tune],
+      harmony: [housetop.ripple, housetop.harmony],
+      bass: [housetop.bass, housetop.bass],
+      drums: [housetop.lightDrums, housetop.fullDrums],
+    },
+  },
+  carolOfTheBells: {
+    title: "Carol of the Bells",
+    beatsPerMinute: 168,
+    beatsPerBar: 3,
+    voices: {
+      melody: [bells.tune, bells.tune],
+      harmony: [bells.harmony, bells.harmony],
+      bass: [bells.bass, bells.bass],
+      drums: [bells.lightDrums, bells.fullDrums],
+    },
+  },
+  weWishYou: {
+    title: "We Wish You a Merry Christmas",
+    beatsPerMinute: 150,
+    beatsPerBar: 3,
+    voices: {
+      melody: [wish.tune, wish.tune],
+      harmony: [wish.ripple, wish.harmony],
+      bass: [wish.bass, wish.bass],
+      drums: [wish.lightDrums, wish.fullDrums],
     },
   },
 };
