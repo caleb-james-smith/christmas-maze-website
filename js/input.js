@@ -1,6 +1,6 @@
 // Keyboard input, and repeating moves while a key or the D-pad is held. See docs/SPEC.md §5.
 // A press moves once right away; holding it repeats the move at a fixed rate.
-// R restarts the level, and P or Esc pauses it.
+// R restarts the level, P or Esc pauses it, and M mutes all sound.
 
 const KEY_DIRECTIONS = {
   ArrowUp: "up",
@@ -17,7 +17,7 @@ const KEY_DIRECTIONS = {
 const FIRST_REPEAT_SECONDS = 0.2; // long enough that a tap moves exactly one tile
 const REPEAT_SECONDS = 0.11;
 
-export function createInput({ onMove, onRestart, onPause }) {
+export function createInput({ onMove, onRestart, onPause, onMute }) {
   let held = []; // { source, direction } for each key or pad held, most recent last
   let untilRepeat = 0;
 
@@ -38,6 +38,8 @@ export function createInput({ onMove, onRestart, onPause }) {
 
   window.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return; // leave Ctrl/Cmd+R alone
+    if (event.code === "KeyM" && !event.repeat) onMute();
+    if (event.target.closest?.("dialog")) return; // the sound panel needs the arrows and Esc
     if (event.code === "KeyR" && !event.repeat) onRestart();
     if ((event.code === "KeyP" || event.code === "Escape") && !event.repeat) onPause();
     const direction = KEY_DIRECTIONS[event.code];

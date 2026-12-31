@@ -26,6 +26,8 @@
     import { validateEnemies } from "../js/enemies.js";
     import { directionOf } from "../js/touch.js";
     import { formatTime } from "../js/hud.js";
+    import { parseSettings, DEFAULT_SETTINGS } from "../js/audio.js";
+    import { EFFECTS, effectsFor, soundState } from "../js/sfx.js";
 
     const results = [];
     function test(name, fn) {
@@ -318,6 +320,46 @@
     test("formats time as m:ss, rounding up", () => {
       assert(formatTime(60) === "1:00" && formatTime(59.2) === "1:00", "a minute");
       assert(formatTime(9.5) === "0:10" && formatTime(0) === "0:00", "seconds");
+    });
+
+    test("saved sound settings are restored, and bad ones ignored", () => {
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const saved = { music: 0, effects: 1, muted: true };
+      assert(same(parseSettings(JSON.stringify(saved)), saved), "restored");
+      for (const bad of [null, "", "{oops", "5", '{"music":"loud","effects":null,"muted":"yes"}']) {
+        assert(same(parseSettings(bad), DEFAULT_SETTINGS), `defaults for ${bad}`);
+      }
+      assert(parseSettings('{"music":7}').music === 1, "clamped");
+    });
+
+    test("game events play the right sound effects", () => {
+      const base = { status: STATUS.PLAYING, attempts: 1, collected: 0, doorOpen: false, secondsLeft: 30 };
+      const heard = (changes, from = {}) => effectsFor({ ...base, ...from }, { ...base, ...changes }).join();
+      assert(heard({}) === "", "nothing happened");
+      assert(heard({ collected: 1 }) === "item", "item");
+      assert(heard({ collected: 2, doorOpen: true }) === "doorUnlocked", "last item");
+      assert(heard({ secondsLeft: 29 }) === "", "no tick early on");
+      assert(heard({ secondsLeft: 10 }, { secondsLeft: 11 }) === "tick", "tick at 10");
+      assert(heard({ secondsLeft: 60, attempts: 2 }, { secondsLeft: 5, collected: 1 }) === "", "restart");
+      assert(heard({ status: STATUS.PAUSED }) === "", "pause");
+      for (const status of ["CAUGHT", "TIME_UP", "LEVEL_COMPLETE", "GAME_OVER", "WON"]) {
+        assert(heard({ status: STATUS[status] }) in EFFECTS, status);
+      }
+    });
+
+    test("the last 10 seconds tick once each, then time's up", () => {
+      const g = createGame([{ ...LEVELS[0], enemyPaths: [], map: LEVELS[0].map.map((r) => r.replace("E", ".")) }]);
+      startGame(g);
+      beginLevel(g);
+      let last = soundState(g);
+      const heard = [];
+      while (g.status === STATUS.PLAYING) {
+        updateGame(g, 0.1);
+        const now = soundState(g);
+        heard.push(...effectsFor(last, now));
+        last = now;
+      }
+      assert(heard.join() === [...Array(10).fill("tick"), "timeUp"].join(), heard.join());
     });
 
     test("there are 14 levels, each with 10 more seconds than the last", () => {
